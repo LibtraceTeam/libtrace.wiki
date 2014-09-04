@@ -2,7 +2,7 @@ Libtrace is a trace file/capture device format agnostic manipulation library.
 
 Libtrace can (optionally) abstract away link types, and IPv4/IPv6 issues allowing you to easily write quick portable trace analysis tools. 
 
-Download the latest stable release of libtrace [here](http://research.wand.net.nz/software/libtrace.php)
+[Download the latest stable release of libtrace](http://research.wand.net.nz/software/libtrace.php)
 
 ## Libtrace Documentation
 
