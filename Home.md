@@ -8,7 +8,7 @@ Download the latest stable release of libtrace [here](http://research.wand.net.n
 
 * User Documentation
 * Developer Documentation
-* ChangeLog
+* [[ChangeLog|ChangeLog]]
 * [Announcement Mailing List](http://wand.net.nz/mailman/listinfo/libtrace-announce)
 * [User Discussion Mailing List](http://wand.net.nz/mailman/listinfo/libtrace-users)
 * Libtrace Tutorial
