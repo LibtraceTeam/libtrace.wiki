@@ -6,8 +6,8 @@ Download the latest stable release of libtrace [here](http://research.wand.net.n
 
 ## Libtrace Documentation
 
-* User Documentation
-* Developer Documentation
+* [User Documentation](https://secure.wand.net.nz/trac/libtrace/wiki/UserDocumentation)
+* [Developer Documentation](https://secure.wand.net.nz/trac/libtrace/wiki/InternalDocumentation)
 * [[ChangeLog|ChangeLog]]
 * [Announcement Mailing List](http://wand.net.nz/mailman/listinfo/libtrace-announce)
 * [User Discussion Mailing List](http://wand.net.nz/mailman/listinfo/libtrace-users)
