@@ -12,6 +12,6 @@ Download the latest stable release of libtrace [here](http://research.wand.net.n
 * [Announcement Mailing List](http://wand.net.nz/mailman/listinfo/libtrace-announce)
 * [User Discussion Mailing List](http://wand.net.nz/mailman/listinfo/libtrace-users)
 * Libtrace Tutorial
-* Libtrace Evaluation Programs
+* [[Libtrace Evaluation Programs|CCR-Paper-Evaluation]]
 
 For more information on libtrace or to report a bug, please email contact@wand.net.nz
