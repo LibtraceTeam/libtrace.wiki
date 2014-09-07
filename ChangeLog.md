@@ -1,3 +1,20 @@
+## libtrace 3.0.21 (coming soon)
+
+Thanks to Mike Schiffman and Alistair King for reporting bugs and providing useful feedback / patches.
+
+### Bug Fixes
+ * trace_interrupt() now works properly for int:, ring:, bpf:, and dag: formats.
+ * Fixed bad wire lengths for packets captured using int: with a pre-configured snap length.
+ * Disallow setting invalid directions on pcap packets.
+ * Fixed parallel build problems with the wandiocat tool.
+ * Fixed confusing error reporting when using a bogus BPF filter with int:.
+ * Fixed infinite loop bug when using the event API with a BPF filter on a pcapint: input.
+ * Fixed crash when performing very large reads in libwandio.
+ * Fixed double-counting of accepted packets when using the event API.
+ * Corrected bad math for determining the number of filtered packets for bpf:.
+ * Experimental DPDK code now supports more recent versions of DPDK.
+
+
 ## libtrace 3.0.20 (2014-07-07) 
 
 Thanks to Nevil Brownlee and Alistair King for their invaluable bug reports.
