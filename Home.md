@@ -7,7 +7,7 @@ Libtrace can (optionally) abstract away link types, and IPv4/IPv6 issues allowin
 ## Libtrace Documentation
 
 * [User Documentation](https://secure.wand.net.nz/trac/libtrace/wiki/UserDocumentation)
-* [Developer Documentation](https://secure.wand.net.nz/trac/libtrace/wiki/InternalDocumentation)
+* [[Developer Documentation | Developer-Documentation]]
 * [[ChangeLog|ChangeLog]]
 * [Announcement Mailing List](http://wand.net.nz/mailman/listinfo/libtrace-announce)
 * [User Discussion Mailing List](http://wand.net.nz/mailman/listinfo/libtrace-users)
