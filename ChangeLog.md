@@ -1,6 +1,6 @@
 ## libtrace 3.0.21 (2014-09-09)
 
-Thanks to Mike Schiffman and Alistair King for reporting bugs and providing useful feedback / patches.
+Thanks to Mike Schiffman, Alistair King and Apostolis Glenis for reporting bugs and providing useful feedback / patches.
 
 ### Bug Fixes
  * trace_interrupt() now works properly for int:, ring:, bpf:, and dag: formats.
