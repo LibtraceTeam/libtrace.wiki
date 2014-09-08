@@ -1,4 +1,4 @@
-## libtrace 3.0.21 (coming soon)
+## libtrace 3.0.21 (2014-09-09)
 
 Thanks to Mike Schiffman and Alistair King for reporting bugs and providing useful feedback / patches.
 
