@@ -53,3 +53,4 @@ How to get these headers: `trace_get_transport()`
  * TCP (also trace_get_tcp())
  * UDP (also trace_get_udp())
  * ICMP (also trace_get_icmp(), while libtrace can look inside an ICMP packet, it won't skip into one when looking for another header)
+ * ICMPv6 (also trace_get_icmp6())
