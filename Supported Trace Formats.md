@@ -1,21 +1,21 @@
 | Format | URI | Input | Output | Notes |
 | ------ | --- | ----- | ------ | ----- |
-| Live pcap interface | pcapint:<interface> | Yes | Yes | |
-| pcap trace file | pcapfile:<filename> | Yes | Yes | |
-| ERF trace file | erf:<filename> | Yes | Yes | |
-| DAG device | dag:<device location> | Yes | Yes | Requires DAG hardware capture card and libraries |
-| Native Linux interface | int:<interface> | Yes | Yes | Only available on Linux |
-| Native Linux interface (ring buffers) | ring:<interface> | Yes | Yes | Only available on Linux -- requires Libtrace 3.0.16 or later |
-| Intel Data Plane Development Kit (DPDK) | dpdk:<PCI address> | Yes | Yes | Only available on Linux -- experimental (requires additional setup) |
-| Native BSD interface | bpf:<interface> | Yes | No | Only available on BSD or Mac OS X |
-| TSH trace file | tsh:<filename> | Yes | No | |
-| FR+ trace file | fr+:<filename> | Yes | No | |
-| Legacy DAG ATM trace file | legacyatm:<filename> | Yes | No | |
-| Legacy DAG POS trace file | legacypos:<filename> | Yes | No | |
-| Legacy DAG Ethernet trace file   | legacyeth:<filename>   | Yes | No | |
-| Legacy DAG NZIX trace file | legacynzix:<filename> | Yes | No | |
-| ATM cell header trace file | atmhdr:<filename> | Yes | No | |
-| RT network protocol | rt:<host>:<port> | Yes | No | |
+| Live pcap interface | pcapint:\<interface\> | Yes | Yes | |
+| pcap trace file | pcapfile:\<filename\> | Yes | Yes | |
+| ERF trace file | erf:\<filename\> | Yes | Yes | |
+| DAG device | dag:\<device location\> | Yes | Yes | Requires DAG hardware capture card and libraries |
+| Native Linux interface | int:\<interface\> | Yes | Yes | Only available on Linux |
+| Native Linux interface (ring buffers) | ring:\<interface\> | Yes | Yes | Only available on Linux -- requires Libtrace 3.0.16 or later |
+| Intel Data Plane Development Kit (DPDK) | dpdk:\<PCI address\> | Yes | Yes | Only available on Linux -- experimental (requires additional setup) |
+| Native BSD interface | bpf:\<interface\> | Yes | No | Only available on BSD or Mac OS X |
+| TSH trace file | tsh:\<filename\> | Yes | No | |
+| FR+ trace file | fr+:\<filename\> | Yes | No | |
+| Legacy DAG ATM trace file | legacyatm:\<filename\> | Yes | No | |
+| Legacy DAG POS trace file | legacypos:\<filename\> | Yes | No | |
+| Legacy DAG Ethernet trace file   | legacyeth:\<filename\>   | Yes | No | |
+| Legacy DAG NZIX trace file | legacynzix:\<filename\> | Yes | No | |
+| ATM cell header trace file | atmhdr:\<filename\> | Yes | No | |
+| RT network protocol | rt:\<host\>:\<port\> | Yes | No | |
 
 Libtrace input and output sources are specified using URIs which describe both the format and location of the trace, interface or device in question.
 To do so, simply append the location of the trace file, interface or device to the URI for the appropriate format as specified in the table above.
