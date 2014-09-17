@@ -6,11 +6,9 @@
 
 > Supported DPDK version: 1.6.0r2 [download](http://dpdk.org/browse/dpdk/snapshot/dpdk-1.6.0r2.tar.gz)
 
-> Unsupported but might work: 1.5 and 1.6 releases
+> Unsupported but might work: 1.5, 1.6, 1.7 releases
 
 > Wont work: 1.4 and earlier
-
-> Wont work: DPDK 1.7 is not currently supported, it will compile but not run correctly see bug #11 
 
 The Intel Data Plane Development Kit format allows packets to be captured in a truly zero copy manner and provides direct access to every packet with almost zero overhead. This means more CPU is left for your application to process the packet. Libtraces Intel DPDK capture format works in a very similar way to the DAG capture format.
 The format supports most Intel NIC's see the DPDK release notes pdf.
