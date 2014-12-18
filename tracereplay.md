@@ -1,7 +1,7 @@
 `tracereplay` allows users to replay traces in trace time, i.e. preserving the original packet timing. `tracereplay` will pad truncated packets back to their original wire length and recompute checksums appropriately.
 
 #### Usage
-`tracereplay [ -f | --filter bpf ] [ -b | --broadcast ] [ -s | --snaplength len ] inputuri outputuri `
+    tracereplay [ -f | --filter bpf ] [ -b | --broadcast ] [ -s | --snaplength len ] inputuri outputuri
 
 #### Options
  ` -f, --filter `
