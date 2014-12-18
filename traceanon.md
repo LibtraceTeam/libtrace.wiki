@@ -30,10 +30,12 @@
    Compress the output trace using the given compression algorithm. Options are "gzip", "bzip2", "lzo" or "none". Default is "none".
 
 ### Applications
-#### Anonymising traces using cryptopan
+Anonymising traces using cryptopan:
+
         traceanon -Z gzip -z 1 -sd -c "I like bears" erf:unanonymised.erf.gz erf:anonymised.erf.gz
 
-#### Anonymising traces using prefix substitution
+Anonymising traces using prefix substitution:
+
         traceanon -Z gzip -z 1 -sd -p 192.168.0.0/16 erf:unanonymised.erf.gz erf:anonymised.erf.gz
 
 ### Details
