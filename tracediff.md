@@ -8,7 +8,8 @@
    Stop processing after displaying `maxdiff` different packets
 
 ### Applications
-#### Report the first 10 differences between an original ERF trace and the converted PCAP version
+Report the first 10 differences between an original ERF trace and the converted PCAP version:
+
         tracediff -m 10 erf:orig.erf.gz pcapfile:convert.pcap.gz
 
 ### Notes
