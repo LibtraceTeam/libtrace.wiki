@@ -19,7 +19,7 @@
    Sets the amount of compression performed on the output file. This value can range from 0 (no compression) to 9. Higher compression levels require more CPU to compress data. Defaults to no compression.
 
  `-Z, --compress-type`
-   Sets the compression algorithm to be used when writing the output trace. Possible methods are "gzip", "bzip2", "lzo" or "none". Defaults to "none".
+   Sets the compression algorithm to be used when writing the output trace. Possible methods are "gzip", "bzip2", "lzo", "xz" or "none". Defaults to "none".
 
 #### Applications
 Concatenating traces:
