@@ -27,7 +27,7 @@
    Compress the output trace using the given compression level. Compression level can range from 0 (no compression) through to 9. Higher compression levels require more CPU to compress data. Default is no compression.
 
  `-Z, --compress-type`
-   Compress the output trace using the given compression algorithm. Options are "gzip", "bzip2", "lzo" or "none". Default is "none".
+   Compress the output trace using the given compression algorithm. Options are "gzip", "bzip2", "lzo", "xz" or "none". Default is "none".
 
 ### Applications
 Anonymising traces using cryptopan:
