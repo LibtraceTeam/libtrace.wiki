@@ -1,3 +1,25 @@
+## libtrace 3.0.22 (2015-02-10)
+
+### New Features
+ * Added protocol decoding functions for GRE and VXLAN encapsulation protocols (trace_get_payload_from_gre, trace_get_vxlan_from_udp and trace_get_payload_from_vxlan) (Thanks to Perry Lorier for developing these functions).
+ * DPDK format now supports DPDK 1.7.1 and 1.8.0.
+
+### Bug Fixes
+ * Libtrace should now correctly build against the DAG 5 libraries (Thanks to Dan Collins for reporting this bug).
+ * Fixed performance issue with ring: due to unnecessary polling.
+ * Updated DUCK format to support the new DUCK structure included in DAG 5.
+ * Correctly flush the DAG stream buffer when opening the DAG device. This fixes a problem where the DAG dropped packet count would include packets that arrived since libtrace last accessed the DAG card.
+ * Fixed leak of memory allocated for storing a DAG device name (Thanks to Dan Collins for reporting this bug).
+ * Fixed bug where DPDK PCI addresses were using decimal instead of hexadecimal.
+ * Ensure memory for DPDK is allocated from the same NUMA node as the main thread, otherwise problems can occur with memory allocation.
+ * Fixed broken LIBTRACE_SVN_REVISION macro.
+ * Fixed tracesummary bug caused by not using proper POSIX shell expansion.
+ * Fixed whitelisting of DPDK ports cards with DPDK 1.7, which allows more than one port to load the driver.
+
+### Improvements
+ * Libwandio will now report an error if it is reading from a truncated gzip-compressed file (thanks to Alistair King for reporting this issue).
+ * Fixed repetitive error reporting in the tracestats tool.
+
 ## libtrace 3.0.21 (2014-09-09)
 
 Thanks to Mike Schiffman, Alistair King and Apostolis Glenis for reporting bugs and providing useful feedback / patches.
