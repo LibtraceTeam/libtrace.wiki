@@ -54,7 +54,7 @@ cd dpdk-1.7.1
  ```
 4. Apply optional patches, only try this after a successful unmodified build. (For a specific card HW timestamping etc.. make sure changes are also made to libtrace defines where needed)
 
-5. Make the DPDK library with the CONFIG_RTE_BUILD_COMBINE_LIBS=y and EXTRA_CFLAGS="-fPIC" added. This should create the static library x86_64-default-linuxapp-gcc/libs/libintel_dpdk.a required by libtrace.
+5. Make the DPDK library with the CONFIG_RTE_BUILD_COMBINE_LIBS=y and EXTRA_CFLAGS="-fPIC" added. This should create the static library x86_64-native-linuxapp-gcc/libs/libintel_dpdk.a required by libtrace.
  * For DPDK to build your CPU requires SSE3 support, if this is not detected correctly you can try using EXTRA_CFLAGS="-fPIC -march=core2" to force it.
  * Prior to DPDK 1.7 x86_64-native-linuxapp-gcc was named x86_64-default-linuxapp-gcc .
 
