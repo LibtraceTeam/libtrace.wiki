@@ -66,7 +66,7 @@ make install T=x86_64-native-linuxapp-gcc CONFIG_RTE_BUILD_COMBINE_LIBS=y EXTRA_
 
  ```
 export RTE_SDK=`pwd`
-export RTE_TARGET=x86_64-default-linuxapp-gcc
+export RTE_TARGET=x86_64-native-linuxapp-gcc
  ```
 
 7. Set any advance options within libtrace if required if you have applied patches (defines at top of ./lib/format_dpdk.c)
