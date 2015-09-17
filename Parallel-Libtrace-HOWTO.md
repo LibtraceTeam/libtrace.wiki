@@ -11,7 +11,7 @@ will hopefully help make it easier for you to get started. We will assume that y
 We recommend that you read through the following sections, in order, before starting to write any parallel libtrace code. Apologies for the length of this HOWTO -- this parallel programming stuff can be a bit complex at times, so I'm trying to make sure the documentation covers everything you might need to know.
 
 * [[Conceptual Overview | Parallel-Libtrace-HOWTO:-Conceptual-Overview]]
-* Example Scenario
+* [[Example Scenario | Parallel-Libtrace-HOWTO:-Scenario]]
 * Processing Threads
 * Start Callback
 * Packet Callback
