@@ -14,4 +14,4 @@ One important thing to realise is that libtrace will handle all of the inter-thr
 
 Having dealt with all of the conceptual background, let's start thinking about how we might write a parallel libtrace program. 
 
-Move on to the [[example scenario | Parallel-Libtrace-HOWTO-Scenario]].
+Move on to the [[example scenario | Parallel-Libtrace-HOWTO:-Scenario]].
