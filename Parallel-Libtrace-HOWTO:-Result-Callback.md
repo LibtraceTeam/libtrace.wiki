@@ -65,5 +65,5 @@ static void stop_reporter(libtrace_t *trace, libtrace_thread_t *thread, void *gl
     /* Don't forget to free the thread local storage */
     free(tally);
 }
-
+```
 We've now got all the callbacks we need to make our program work properly, so let's look at how to [[register our callbacks with libtrace | Parallel-Libtrace-HOWTO:-Callback-Sets]].
