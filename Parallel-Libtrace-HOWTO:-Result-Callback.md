@@ -35,8 +35,8 @@ static void per_result(libtrace_t *trace, libtrace_thread_t *sender,
     tally->packets += u->packets;
     tally->payload += u->payload;
 
-    /* Remember that 'u' was malloced by the processing thread, so make sure we
-     * free it here.
+    /* Remember that 'u' was malloced by the processing thread, so make sure
+     * we free it here.
      */
     free(u);
 }
