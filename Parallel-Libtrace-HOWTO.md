@@ -12,20 +12,19 @@ We recommend that you read through the following sections, in order, before star
 
 * [[Conceptual Overview | Parallel-Libtrace-HOWTO:-Conceptual-Overview]]
 * [[Example Scenario | Parallel-Libtrace-HOWTO:-Scenario]]
-* Processing Threads
-* Start Callback
-* Packet Callback
-* Stop Callback
-* Reporter Thread
-* Publishing Results
-* Result Callbacks
-* Callback Sets
-* Writing a Main Function
-* Ticks
-* Configuration
-* More Reporter Callbacks
-* Custom Messages
-* Pausing and Resuming Callbacks
-* First Packet Callback
-* Ppause and Pstop
-* Useful Examples 
+* [[Processing Threads | Parallel-Libtrace-HOWTO:-Processing-Threads]]
+* [[Start Callback | Parallel-Libtrace-HOWTO:-Start-Callback]]
+* [[Packet Callback | Parallel-Libtrace-HOWTO:-Packet-Callback]]
+* [[Stop Callback | Parallel-Libtrace-HOWTO:-Stop-Callback]]
+* [[Reporter Thread | Parallel-Libtrace-HOWTO:-Reporter-Thread]]
+* [[Result Callback | Parallel-Libtrace-HOWTO:-Result-Callback]]
+* [[Callback Sets | Parallel-Libtrace-HOWTO:-Callback-Sets]]
+* [[Writing a Main Function | Parallel-Libtrace-HOWTO:-Writing-Main]]
+* [[Ticks | Parallel-Libtrace-HOWTO:-Ticks]]
+* [[Configuration | Parallel-Libtrace-HOWTO:-Configuration]]
+* [[More Reporter Callbacks | Parallel-Libtrace-HOWTO:-Reporter-Callbacks]]
+* [[Custom Messages | Parallel-Libtrace-HOWTO:-Custom-Messages]]
+* [[Pausing and Resuming Callbacks | Parallel-Libtrace-HOWTO:-Pausing-and-Resuming-Callbacks]]
+* [[First Packet Callback | Parallel-Libtrace-HOWTO:-First-Packet-Callback]]
+* [[Pausing and Stopping | Parallel-Libtrace-HOWTO:-Pausing-and-Stopping]]
+* [[Useful Examples | Parallel-Libtrace-HOWTO:-Examples]]
