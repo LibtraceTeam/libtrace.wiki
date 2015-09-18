@@ -44,5 +44,6 @@ static libtrace_packet_t *per_packet(libtrace_t *trace, libtrace_thread_t *threa
      */
     return packet;
 }
+```
 
 The last thing that our initial processing thread needs is a [[stopping callback | Parallel-Libtrace-HOWTO:-Stopping-Callback]].
