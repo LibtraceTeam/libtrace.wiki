@@ -23,7 +23,6 @@ We recommend that you read through the following sections, in order, before star
 * [[Writing a Main Function | Parallel-Libtrace-HOWTO:-Writing-Main]]
 * [[Ticks | Parallel-Libtrace-HOWTO:-Ticks]]
 * [[Configuration | Parallel-Libtrace-HOWTO:-Configuration]]
-* [[More Reporter Callbacks | Parallel-Libtrace-HOWTO:-Reporter-Callbacks]]
 * [[Custom Messages | Parallel-Libtrace-HOWTO:-Custom-Messages]]
 * [[Pausing and Resuming Callbacks | Parallel-Libtrace-HOWTO:-Pausing-and-Resuming-Callbacks]]
 * [[First Packet Callback | Parallel-Libtrace-HOWTO:-First-Packet-Callback]]
