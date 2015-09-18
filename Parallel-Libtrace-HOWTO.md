@@ -15,7 +15,7 @@ We recommend that you read through the following sections, in order, before star
 * [[Processing Threads | Parallel-Libtrace-HOWTO:-Processing-Threads]]
 * [[Start Callback | Parallel-Libtrace-HOWTO:-Start-Callback]]
 * [[Packet Callback | Parallel-Libtrace-HOWTO:-Packet-Callback]]
-* [[Stop Callback | Parallel-Libtrace-HOWTO:-Stop-Callback]]
+* [[Stop Callback | Parallel-Libtrace-HOWTO:-Stopping-Callback]]
 * [[Reporter Thread | Parallel-Libtrace-HOWTO:-Reporter-Thread]]
 * [[Result Callback | Parallel-Libtrace-HOWTO:-Result-Callback]]
 * [[Callback Sets | Parallel-Libtrace-HOWTO:-Callback-Sets]]
