@@ -49,8 +49,8 @@ We can now update our tally, but we still need a method to write out our final r
 Here's our stopping callback:
 
 ```
-static void stop_reporter(libtrace_t *trace, libtrace_thread_t *thread, void *global,
-        void *tls) {
+static void stop_reporter(libtrace_t *trace, libtrace_thread_t *thread, 
+        void *global, void *tls) {
     
     struct udpresult *tally;
     double avgsize = 0.0;
