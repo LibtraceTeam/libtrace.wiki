@@ -27,3 +27,12 @@ static void *start_processing(libtrace_t *trace, libtrace_thread_t *thread,
     return c;
 }
 ```
+
+Important things to note about this code:
+
+* A start callback must take 3 parameters: an input trace, a libtrace thread and a void pointer to "global" data. A start callback always returns a void pointer, which is treated as local storage for the thread. In this example, we ignore all three parameters which is not uncommon; they're mostly just there in case you do need them.
+* The trace parameter is a reference back to the input trace that is being processed by this thread.
+* The thread parameter is a reference to the thread itself.
+* The global parameter is a pointer to global storage for the input trace that is shared across all of the threads associated with that trace. Simply cast this pointer to the appropriate type for whatever is stored at this address to access the global storage. Because global storage is shared across multiple threads, you should never modify the global storage inside a callback without locking it. Read operations without a lock are fine.
+
+Now that we've got somewhere to keep track of our analysis, we can write our [[packet callback | Parallel-Libtrace-HOWTO:-Packet-Callback]].
