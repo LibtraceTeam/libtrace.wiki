@@ -4,4 +4,4 @@ Having a reporter thread is optional. If there are no results to publish or ther
 
 In our scenario, our reporter thread will be receiving the final tallies and average packet sizes from each thread so it will need to merge those results together to produce a final average across all threads. The final result can then be written out as the output from our program.
 
-Let's write a [[result callback | Parallel-Libtrace-HOWTO:-Result-Callback]] to do just that.
+First, we're going to need somewhere to store our tallies while we collate them. Let's write a [[starting callback | Parallel-Libtrace-HOWTO:-Start-Reporter-Callback]] to do just that.
