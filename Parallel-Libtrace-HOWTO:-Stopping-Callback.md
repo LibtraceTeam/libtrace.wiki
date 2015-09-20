@@ -21,12 +21,13 @@ static void stop_processing(libtrace_t *trace, libtrace_thread_t *thread,
      * this is malloc'd memory so the reporter must free it. */
     u = (struct udpresult *)malloc(sizeof(struct udpresult));
 
-    /* Perform the math needed to get the average payload size */
+    /* Populate our result structure */
     u->packets = c->packets;
     u->payload = c->payload;
 
     /* Publish the result */
-    trace_publish_result(trace, thread, 0, (libtrace_generic_t){.ptr=u}, RESULT_USER);
+    trace_publish_result(trace, thread, 0, (libtrace_generic_t){.ptr=u}, 
+            RESULT_USER);
 
     /* Free our thread local storage */
     free(c);
