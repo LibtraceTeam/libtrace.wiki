@@ -142,6 +142,6 @@ static void stop_reporter(libtrace_t *trace, libtrace_thread_t *thread,
     tally = (struct udpresult *)tls;
     free(tally);
 }
+```
 
-
-  
+This completes the program for our example scenario. However, there are still some callbacks in parallel libtrace that it is worth being familiar with. The first of these is the [[custom message callback | Parallel-Libtrace-HOWTO:-Custom-Messages]]. 
