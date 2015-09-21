@@ -13,4 +13,4 @@ static void sigint_handler(int signum) {
 }
 ```
 
-That concludes the Parallel Libtrace HOWTO. The only thing left to do is point out some potentially helpful [[examples included in the libtrace source code | Parallel-Libtrace-HOWTO:Examples]].
+That concludes the Parallel Libtrace HOWTO. The only thing left to do is point out some potentially helpful [[examples included in the libtrace source code | Parallel-Libtrace-HOWTO:-Examples]].
