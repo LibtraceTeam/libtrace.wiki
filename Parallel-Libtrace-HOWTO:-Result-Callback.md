@@ -6,7 +6,7 @@ static void per_result(libtrace_t *trace, libtrace_thread_t *sender,
 
     struct udpresult *u;
     uint64_t key;
-    struct udpresult *tally;
+    struct udptally *tally;
 
     /* We only want to handle results containing our user-defined
      * structure. Check result->type to see what type of result this is.
@@ -31,9 +31,10 @@ static void per_result(libtrace_t *trace, libtrace_thread_t *sender,
     /* Grab our tally out of thread local storage and update it based on
      * this new result.
      */
-    tally = (struct udpresult *)tls;
+    tally = (struct udptally *)tls;
     tally->packets += u->packets;
     tally->payload += u->payload;
+    tally->lastkey = 0;
 
     /* Remember that 'u' was malloced by the processing thread, so make sure
      * we free it here.
