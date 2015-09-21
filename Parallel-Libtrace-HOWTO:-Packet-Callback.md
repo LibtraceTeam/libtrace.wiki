@@ -8,7 +8,8 @@ The packet callback for our example scenario is given below:
 
 ```
 /* The packet callback */
-static libtrace_packet_t *per_packet(libtrace_t *trace, libtrace_thread_t *thread,
+static libtrace_packet_t *per_packet(libtrace_t *trace, 
+        libtrace_thread_t *thread,
         void *global, void *tls, libtrace_packet_t *packet) {
 
     void *transport;
