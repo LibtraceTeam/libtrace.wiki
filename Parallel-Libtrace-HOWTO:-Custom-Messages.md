@@ -68,7 +68,7 @@ static void message_cb(libtrace_t *trace, libtrace_thread_t *thread,
         /* Remember to convert our timestamp into a 64 bit ERF
          * timestamp.
          */
-        trace_publish_result(trace, t, (ts << 32), 
+        trace_publish_result(trace, thread, (ts << 32), 
                 (libtrace_generic_t){.ptr=u}, RESULT_USER);
 
         /* Now we can reset our counter */
