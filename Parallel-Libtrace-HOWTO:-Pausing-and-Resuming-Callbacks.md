@@ -24,6 +24,7 @@ static void pushed_plus(libtrace_t *trace) {
      */
     trace_pstart(trace, NULL, NULL, NULL);
 }
+```
 
 Both processing and reporter threads support callback functions that can be triggered whenever an input trace is paused or resumed. For example, it may be a good idea to reset any counters whenever a trace is resumed in case a configuration change has caused any previous values in the counters to be invalid.
 
