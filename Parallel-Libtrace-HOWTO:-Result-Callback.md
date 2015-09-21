@@ -16,10 +16,9 @@ static void per_result(libtrace_t *trace, libtrace_thread_t *sender,
 
     /* The key is the same as the key value that was passed into 
      * trace_publish_result() when the processing thread published this
-     * result. In our case, the key should always be zero!
+     * result. For now, our key will always be zero.
      */
     key = result->key;
-    assert(key == 0);
 
     /* result->value is a libtrace_generic_t that was passed into
      * trace_publish_result() when the processing thread published this
