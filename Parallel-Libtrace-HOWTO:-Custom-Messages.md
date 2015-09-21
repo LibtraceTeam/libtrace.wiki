@@ -85,4 +85,5 @@ The final step is to make sure this callback is registered with our processing t
     /* somewhere inside main, before calling trace_pstart() */
     trace_set_user_message_cb(processing, message_cb);
 ```
-    
+
+Next up, [[pausing and resuming traces | Parallel-Libtrace-HOWTO:-Pausing-and-Resuming-Callbacks]].    
