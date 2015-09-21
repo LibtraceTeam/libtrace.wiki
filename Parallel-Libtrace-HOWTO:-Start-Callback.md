@@ -1,4 +1,4 @@
-Since we're going to need some thread local storage, we are going to begin by defining what our storage looks like and write the code to create and initialise this storage as soon as the thread starts.
+Since we're going to need some thread local storage to keep track of the packets each thread has seen, we are going to begin by defining what our storage looks like and write the code to create and initialise this storage as soon as the thread starts.
 
 We do this by defining what is called a "start callback", i.e. a function that is called when a thread starts
 for the first time (before any packets are read by that thread). Most non-trivial parallel libtrace programs will probably need some sort of local storage so you will generally require a start callback for your processing threads. 
