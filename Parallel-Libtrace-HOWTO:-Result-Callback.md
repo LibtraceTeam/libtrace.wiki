@@ -34,7 +34,7 @@ static void per_result(libtrace_t *trace, libtrace_thread_t *sender,
     tally = (struct udptally *)tls;
     tally->packets += u->packets;
     tally->payload += u->payload;
-    tally->lastkey = 0;
+    tally->lastkey = key;
 
     /* Remember that 'u' was malloced by the processing thread, so make sure
      * we free it here.
