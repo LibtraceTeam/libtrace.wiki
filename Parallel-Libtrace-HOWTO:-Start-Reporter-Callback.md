@@ -3,6 +3,14 @@ The definition of a start callback for a reporter thread is no different to the 
 In our case, we need our start callback to create and initialise some space to store our tallies of packets and bytes that are being published by each processing thread.
 
 ```
+/* Structure for storing our tallies. */
+struct udptally {
+    uint64_t lastkey;
+    uint64_t packets;
+    uint64_t payload;
+}
+    
+
 /* Starting callback for the reporter thread */
 static void *start_reporter(libtrace_t *trace, libtrace_thread_t *thread,
         void *global) {
@@ -15,9 +23,10 @@ static void *start_reporter(libtrace_t *trace, libtrace_thread_t *thread,
     tally =  (struct udpresult *)malloc(sizeof(struct udpresult));
     tally->packets = 0;
     tally->payload = 0;
+    tally->lastkey = 0;
 
     return tally;
 }
 ```
 
-Now that we've got somewhere to store our tallies, we can write a callback to [[handle published results | Parallel-Libtrace-HOWTO:-Result-Callback]]
+Now that we've got somewhere to store our tallies, we can write a callback to [[handle published results | Parallel-Libtrace-HOWTO:-Result-Callback]].
