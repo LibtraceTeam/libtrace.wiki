@@ -7,8 +7,8 @@ In our case, we need our start callback to create and initialise some space to s
 static void *start_reporter(libtrace_t *trace, libtrace_thread_t *thread,
         void *global) {
 
-    /* This is really no different to the processing start callback, just using
-     * a different structure.
+    /* This is really no different to the processing start callback, 
+     * just using a different structure.
      */
     struct udpresult *tally;
 
