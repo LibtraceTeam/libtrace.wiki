@@ -42,7 +42,7 @@ static void per_result(libtrace_t *trace, libtrace_thread_t *sender,
 }
 ```
 
-This callback function introduces a new type **libtrace_result_t**, which contains the three parameters that were passed into trace_publish_result to describe the result: the key, the value (as a libtrace_generic_t) and the result type. In this example, we only really care about the value but there are cases where the key and result type might be important as well, so I've included some basic code to demonstrate how these can be extracted from the result.
+This callback function introduces a new type **libtrace_result_t**, which contains the three parameters that were passed into `trace_publish_result()` to describe the result: the key, the value (as a libtrace_generic_t) and the result type. In this example, we only really care about the value but there are cases where the key and result type might be important as well, so I've included some basic code to demonstrate how these can be extracted from the result.
 
 We can now update our tally, but we still need a method to write out our final results. We can write a stopping callback to the reporter to do this, as this will be called just before the reporter thread exits. No more results will be received by the reporter at this point, so we can safely assume our tally is final.
 
