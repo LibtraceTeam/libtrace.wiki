@@ -59,7 +59,8 @@ static void stop_reporter(libtrace_t *trace, libtrace_thread_t *thread,
     tally = (struct udpresult *)tls;
 
     /* Calculate and output our final result! */
-    avgsize = tally->payload / (double)tally->packets;
+    if (tally->packets != 0)
+        avgsize = tally->payload / (double)tally->packets;
     printf("Average UDP payload size is %.2f bytes\n", avgsize);
     
     /* Don't forget to free the thread local storage */
