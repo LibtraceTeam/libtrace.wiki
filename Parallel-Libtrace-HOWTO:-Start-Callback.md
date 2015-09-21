@@ -6,6 +6,8 @@ for the first time (before any packets are read by that thread). Most non-trivia
 The code for our start callback is given below:
 
 ```
+#include <libtrace_parallel.h>
+
 /* Structure for storing our counters */
 struct counters {
     uint64_t packets;
@@ -30,6 +32,7 @@ static void *start_processing(libtrace_t *trace, libtrace_thread_t *thread,
 
 Important things to note about this code:
 
+* All parallel libtrace programs must include the `libtrace_parallel.h` header file to gain access to the parallel API. All future code examples should be assumed to have included this header.
 * A start callback must take 3 parameters: an input trace, a libtrace thread and a void pointer to "global" data. A start callback always returns a void pointer, which is treated as local storage for the thread. In this example, we ignore all three parameters which is not uncommon; they're mostly just there in case you do need them.
 * The trace parameter is a reference back to the input trace that is being processed by this thread.
 * The thread parameter is a reference to the thread itself.
