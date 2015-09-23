@@ -12,7 +12,7 @@ If the input trace format does not support native parallelism (for example, read
 
 ![Libtrace 4 behaviour (serial format)](http://www.wand.net.nz/~salcock/libtrace/libtrace4-serial.png)
 
-If the input trace format does support parallelism (for example, a NIC will multiple processing pipelines), the behaviour changes slightly to match the diagram below. Packets are read in parallel from each pipeline so each input thread will perform its own hashing. Wherever possible, the hashing will be done by the capture hardware itself for even better performance. The processing, combining and reporting threads behave the same as in the serial case.
+If the input trace format does support parallelism (for example, a NIC will multiple processing pipelines), the behaviour changes slightly to match the diagram below. There are now effectively multiple input sources, each served by a single processing thread. The hash function is used to assign packets to the appropriate source and the hashing will be done by the packet source itself (i.e. in hardware) wherever possible for even better performance. The processing, combining and reporting threads behave the same as in the serial case.
 
 ![Libtrace 4 behaviour (parallel format)](http://www.wand.net.nz/~salcock/libtrace/libtrace4-parallel.png)
 
