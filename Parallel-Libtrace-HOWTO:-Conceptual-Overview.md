@@ -14,7 +14,7 @@ If the input trace format does not support native parallelism (for example, read
 
 If the input trace format does support parallelism (for example, a NIC will multiple processing pipelines), the behaviour changes slightly to match the diagram below. There are now effectively multiple input sources, each served by a single processing thread. The hash function is used to assign packets to the appropriate source and the hashing will be done by the packet source itself (i.e. in hardware) wherever possible for even better performance. The processing, combining and reporting threads behave the same as in the serial case.
 
-![Libtrace 4 behaviour (parallel format)](http://www.wand.net.nz/~salcock/libtrace/libtrace4-parallel.png)
+![Libtrace 4 behaviour (parallel format)](http://www.wand.net.nz/~salcock/libtrace/libtrace4-parallel2.png)
 
 Implementations of common hasher and combiner functions are included with libtrace so you will only need to worry about writing these if you need something different. The main task of the libtrace programmer is to define the behaviour of the processing and reporter threads, i.e. how do you extract the information you want from the packets and how do you describe your results. The remainder of this HOWTO guide will cover this in a lot more detail.
 
