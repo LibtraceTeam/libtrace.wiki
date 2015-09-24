@@ -1,3 +1,24 @@
+## libtrace 4.0.0 (Beta coming soon!)
+
+### New Features
+ * All new parallel API, written by Richard Sanger, that makes it easy to split packet processing tasks over multiple threads. If a capture format has support for native parallelism, e.g. DPDK, DAG streams, parallel libtrace will take advantage of these. The parallel API is contained and documented in "libtrace_parallel.h" -- include this header file to access the parallel API.
+ * The previous single-threaded API is still supported, so all of your old libtrace programs should compile and run against libtrace 4 without modification.
+ * Libwandio is no longer built in to libtrace and is now its own separate library. You can download libwandio from http://research.wand.net.nz/software/libwandio.php . Thanks to Alistair King for helping remove libwandio from libtrace.
+ * New API function: `trace_strip_packet()`, which attempts to remove any VLAN, MPLS or other layer 2.5 headers from a captured packet. 
+ * Converted traceanon, tracertstats and tracestats tools to use the new parallel API. 
+
+### Bug Fixes
+ * Fixed bug where libpacketdump would print ICMP checksums in the wrong place.
+ * Fixed inability to correctly parse ERF records that contained extension headers.
+ * Fixed problem where traceanon wouldn't handle keyboard interrupts nicely.
+ * Fixed memory leak if we fail to guess the format for an input trace (Thanks to Vincenzo Caruso for reporting this bug).
+ * Fixed double free when destroying a DAG input.
+
+### Improvements
+ * Added BPF filtering option to traceanon.
+ * Use libcrypto for traceanon IP address encryption rather than our own rijndael implementation. This adds a dependency on libcrypto, but should result in faster encryption operations.
+
+
 ## libtrace 3.0.22 (2015-02-10)
 
 ### New Features
