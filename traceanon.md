@@ -8,6 +8,7 @@
                 [ -c key | --cryptopan=key ]
                 [ -Z method | --compress-type=method ]
                 [ -z level | --compress-level=level ]
+                [ -t threadcount | --threads=threadcount ]
                 sourceuri desturi
 
 #### Options
@@ -28,6 +29,9 @@
 
  `-Z, --compress-type`
    Compress the output trace using the given compression algorithm. Options are "gzip", "bzip2", "lzo", "xz" or "none". Default is "none".
+
+ `-t, --threads`
+   Use __threadcount__ processing threads. Defaults to 4 processing threads. Bear in mind that setting this number too high will decrease performance if there is not enough work to keep all the threads occupied.
 
 ### Applications
 Anonymising traces using cryptopan:
