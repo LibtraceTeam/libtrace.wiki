@@ -3,6 +3,7 @@
 #### Usage
     tracertstats  [ -f | --filter bpf ] [ -i | --interval interval ] 
         [ -c | --count count ] [ -o | --output-format csv,txt,png,html ] 
+        [ -N | --nobuffer ] [ -m | --merge-inputs ] [ -t | --threads threadcount ]
         inputuri...
 
 #### Options
@@ -17,6 +18,17 @@
 
  `-o, --output-format`
    Selects the output format. These formats are described in more detail in a subsequent section.
+
+ `-N, --nobuffer`
+   Disables packet buffering within libtrace. This will give smoother, less bursty output when monitoring
+   an input source with a very low packet rate (i.e. < 10 packets per reporting interval).
+
+ `-m, --merge-inputs`
+   Do not create separate output files for each input source; produce a unified output instead. Works best
+   with input sources that are chronologically consecutive (e.g. trace files listed in time order).
+
+ `-t, --threads`
+   Use __threadcount__ processing threads. Defaults to 4 processing threads. Bear in mind that setting this number too high will decrease performance if there is not enough work to keep all the threads occupied.
 
 #### Output Formats
  `txt`
