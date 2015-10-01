@@ -1,11 +1,14 @@
 `tracestats` is a libtrace tool that provides a summary of how many bytes/packets match a series of bpf filters.
 
 #### Usage
-`tracestats [ -f | --filter bpf ]... inputuri...`
+`tracestats [-t | --threads threadcount ] [ -f | --filter bpf ]... inputuri...`
 
 #### Options
  `-f, --filter`
    Specifies a bpf filter to provide statistics for.
+
+ `-t, --threads`
+   Use __threadcount__ processing threads. Defaults to 4 processing threads. Bear in mind that setting this number too high will decrease performance if there is not enough work to keep all the threads occupied.
 
 #### Applications
 Find out how much SMTP traffic is present in a trace:
