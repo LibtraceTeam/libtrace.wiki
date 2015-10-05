@@ -1,4 +1,4 @@
-## libtrace 4.0.0 (Beta coming soon!)
+## libtrace 4.0.0 (Beta out now!)
 
 ### New Features
  * All new parallel API, written by Richard Sanger, that makes it easy to split packet processing tasks over multiple threads. If a capture format has support for native parallelism, e.g. DPDK, DAG streams, parallel libtrace will take advantage of these. The parallel API is contained and documented in "libtrace_parallel.h" -- include this header file to access the parallel API.
