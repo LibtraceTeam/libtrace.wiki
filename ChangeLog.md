@@ -1,6 +1,7 @@
-## libtrace 4.0.0 (Beta out now!)
+## libtrace 4.0.0 (2016-09-05)
 
 ### New Features
+ * New licensing -- Libtrace now uses the LGPL v3 rather than GPL v2, so it is now possible for people to link against libtrace without having to make their own code available under the GPL.
  * All new parallel API, written by Richard Sanger, that makes it easy to split packet processing tasks over multiple threads. If a capture format has support for native parallelism, e.g. DPDK, DAG streams, parallel libtrace will take advantage of these. The parallel API is contained and documented in "libtrace_parallel.h" -- include this header file to access the parallel API.
  * The previous single-threaded API is still supported, so all of your old libtrace programs should compile and run against libtrace 4 without modification.
  * Libwandio is no longer built in to libtrace and is now its own separate library. You can download libwandio from http://research.wand.net.nz/software/libwandio.php . Thanks to Alistair King for helping remove libwandio from libtrace.
@@ -14,9 +15,25 @@
  * Fixed memory leak if we fail to guess the format for an input trace (Thanks to Vincenzo Caruso for reporting this bug).
  * Fixed double free when destroying a DAG input.
 
+Bugs squashed since the beta release:
+ * Fixed bug that prevented multiple ring: or int: parallel inputs from being used on a single host concurrently.
+ * Fixed memory leak when using a heavily filtered RT input.
+ * Fixed bug where the ordered combiner would emit packets out of order.
+ * Fixed bug where thread message queues were not being destroyed when the parent trace was destroyed.
+ * Fixed race condition when modifying BPF headers on FreeBSD 9 systems.
+ * Use default DPDK device driver thresholds instead of our previously hard-coded values.
+ * Fixed potential infinite loop when parsing extended RadioTap headers.
+ * Fixed bad decoding of RadioTap headers with extended presence.
+ * Fixed bug where pausing a pcap: trace file would cause any resumption to return to the start of the file rather than resuming from where it left off.
+ * Fixed segfault when destroying a packet associated with a trace has reached EOF.
+ * Fixed memory management in trace_construct_packet (Thanks to Perry Lorier for submitting code to do this).
+ * Fixed bug where pcap file descriptors were being leaked (Thanks to Tomas Konir for reporting this bug).
+ * Fixed bug where trace_create_packet() would segfault if the system runs out of memory.
+
 ### Improvements
  * Added BPF filtering option to traceanon.
  * Use libcrypto for traceanon IP address encryption rather than our own rijndael implementation. This adds a dependency on libcrypto, but should result in faster encryption operations.
+ * Added a --jump option to tracesplit which can be used to strip any headers preceding the Nth layer 3 header; useful for decapsulating tunnelled IP traffic (Thanks to Perry Lorier for adding this feature).
 
 
 ## libtrace 3.0.22 (2015-02-10)
