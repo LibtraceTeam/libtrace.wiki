@@ -2,22 +2,33 @@
 
 **_This format is considered experimental and has limitations that should be understood before using, be prepared for things to break_**
 
-> Libtrace release: 3.0.22
+## For the latest DPDK support we recommend building from develop
+
+> Libtrace release: [develop](https://github.com/wanduow/libtrace/tree/develop/)
+
+> Supported DPDK version: 16.04 and newer 
+
+> Unsupported but might work: 1.5 onwards
+
+> Wont work: 1.4 and earlier
+
+#### Latest stable libtrace release (not recommended)
+
+> Libtrace release: 4.0.0
 
 > Supported DPDK version: 1.7.1 [download](http://dpdk.org/browse/dpdk/snapshot/dpdk-1.7.1.tar.gz)
 
-> Unsupported but might work: 1.5, 1.6, 1.7, 1.8, 2.0 releases
+> Unsupported but might work: 1.5 to 2.0 releases
 
 > Wont work: 1.4 and earlier, 2.1 and newer do not yet have support
+
 
 The Intel Data Plane Development Kit format allows packets to be captured in a truly zero copy manner and provides direct access to every packet with almost zero overhead. This means more CPU is left for your application to process the packet. Libtraces Intel DPDK capture format works in a very similar way to the DAG capture format.
 The format supports most Intel NIC's see the DPDK release notes pdf.
 
 Documentation and source code for the Intel DPDK can be downloaded from http://www.intel.com/go/DPDK (the links are in a box at the bottom of that page) or http://www.dpdk.org .
 
-DPDK development is occurring rapidly and the DPDK library API is very unstable, changes between patch releases r0 vs r2 can break the API.
-Due to this libtrace only targets a single DPDK version currently 1.7.1.
-We are always happy to accept patch/pull requests to fill in any gaps.
+DPDK development is occurring rapidly and the DPDK library API is very unstable, changes between patch releases r0 vs r2 can break the API. We are always happy to accept patch/pull requests to fill in any gaps.
 
 ## System Requirements 
 * Gettimeofday() and/or clock_gettime() must be implemented as virtual system calls for your Linux kernel, these are called for every packet received so the advantage of using DPDK will be lost if a system call still has to be made.
@@ -28,7 +39,6 @@ We are always happy to accept patch/pull requests to fill in any gaps.
 format using the dpdk:\<PCI\>-\<core\> notation. E.g. dpdk:0000:42:0.1-2 to use the second CPU core.
 
 ## Libtrace application requirements
-* DPDK v1.7.1 should be used
 * The same thread must be used to create, start and read/write packets and all other calls to libtrace format dependent functions.
 * Minimal processing should be done on the thread interacting with libtrace and the DPDK format, for two main reasons:
   1. Packets will be dropped when queues fill up, this applies to all formats
@@ -41,16 +51,16 @@ format using the dpdk:\<PCI\>-\<core\> notation. E.g. dpdk:0000:42:0.1-2 to use 
 _It is strongly recommended that you build and test Intel DPDK with its included samples and verify they are functioning correctly before attempting to use build libtrace with DPDK._
 
 1. Read the DPDK Getting Started Guide and make sure the prerequisites are met such as hugepages.
-2. Download DPDK 1.7.1 from http://dpdk.org/browse/dpdk/snapshot/dpdk-1.7.1.tar.gz
+2. Download the most recent release from http://dpdk.org/download
 
  ```
-wget http://dpdk.org/browse/dpdk/snapshot/dpdk-1.7.1.tar.gz
+wget http://dpdk.org/browse/dpdk/snapshot/dpdk-16.11.tar.gz
  ```
 3. Extract the archive:
 
  ```
-tar -xf dpdk-1.7.1.tar.gz
-cd dpdk-1.7.1
+tar -xf dpdk-16.11.tar.gz
+cd dpdk-16.11
  ```
 4. Apply optional patches, only try this after a successful unmodified build. (For a specific card HW timestamping etc.. make sure changes are also made to libtrace defines where needed)
 
@@ -104,6 +114,12 @@ sudo ./dpdk_nic_bind.py --status
 sudo tracesummary dpdk:0000:01:00.0
  ```
 
+## Known issues
+
+### Packet counters
+DPDK drivers are known to count dropped and errored packets in different ways; sometimes dropped packets are counted as errored other times they are separated. This is down the individual driver, so there is no good way to solve this issue. If you are relying on these counters double check they are correct for your hardware.
+
+Many of these inconsistencies were fixed in DPDK 16.04, however we have not tested all drivers.
 
 ## Advance Settings (Defines at the top of libtrace/lib/dpdk.c)
 _This is section is **out of date** based upon testing using the Intel DPDK 1.3.1_7(No longer supported by libtrace) and an Intel 82580 based Ethernet controller. Some of these settings are not supported by all controllers._
