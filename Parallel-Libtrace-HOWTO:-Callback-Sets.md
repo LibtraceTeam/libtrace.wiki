@@ -22,17 +22,17 @@ processing = trace_create_callback_set();
  * function is incorrect, i.e. it has the wrong arguments or return
  * type, you will get an error at compile time.
  */
-trace_set_start_callback(processing, start_processing);
-trace_set_stop_callback(processing, stop_processing);
-trace_set_packet_callback(processing, per_packet);
+trace_set_starting_cb(processing, start_processing);
+trace_set_stopping_cb(processing, stop_processing);
+trace_set_packet_cb(processing, per_packet);
 
 /* Repeat for the reporter callback set, but make sure we set a 
  * result callback instead of a packet callback.
  */
 reporter = trace_create_callback_set();
-trace_set_start_callback(reporter, start_reporter);
-trace_set_stop_callback(reporter, stop_reporter);
-trace_set_result_callback(reporter, per_result);
+trace_set_starting_cb(reporter, start_reporter);
+trace_set_stopping_cb(reporter, stop_reporter);
+trace_set_result_cb(reporter, per_result);
 ```
 
 If a callback is not set, then nothing will happen when the event that would otherwise trigger that callback occurs. This means that you only have to worry about implementing callbacks for events that you care about. For instance, if you did not require thread local storage in the reporter, you could skip adding start and stop callbacks for the reporter callback set and nothing untoward will happen.
