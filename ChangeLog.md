@@ -1,4 +1,4 @@
-## libtrace 4.0.1 (soon!)
+## libtrace 4.0.1 (2017-03-01)
 
 ### New Features
  * DPDK support has been extended to cover the most recent stable release.
