@@ -1,3 +1,28 @@
+## libtrace 4.0.1 (soon!)
+
+### New Features
+ * DPDK support has been extended to cover the most recent stable release.
+ * Added ability to parse SIT (IPv6 within IPv4) packets inside SLL.
+ * Added `trace_clear_statistics()` API function.
+ * Added support for IPv6 in PPP.
+ * Added native support for bidirectional and balanced hashing to DPDK inputs.
+
+### Bug Fixes
+ * Fixed bug where ring: and int: parallel inputs would not respond to `trace_pstop()` on older kernels.
+ * Fixed bug where `trace_interrupt()` would not trigger on busy inputs (including files).
+ * Fixed bug where DPDK inputs would cause the event API to hang.
+ * Fixed bug where ring: and int: parallel formats could end up repeatedly polling.
+ * Fixed performance issue with tracertstats when used on live formats.
+ * Fixed bug where libtrace's default hasher was always sending packets to the same thread.
+ * Fixed race conditions when using parallel API to read from a file format.
+ * Fixed bug where the ordered combiner would appear to send packets to the reporter thread out of order, due to the packet ordering being based on a non-monotonic clock.
+ * Fixed bug where `trace_get_payload_from_gre()` would not correctly parse PPTP GRE.
+
+### Improvements
+ * Received packet counters are now valid for pcap inputs.
+ * Improved performance by removing mutex from packet reading code.
+ * Don't install extra header files directly into /usr/local/include; these are now installed into a libtrace-specific directory. This should resolve some namespace collision issues with some of our poorly-named header files.
+
 ## libtrace 4.0.0 (2016-09-05)
 
 ### New Features
