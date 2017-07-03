@@ -9,6 +9,9 @@
  * Fixed compilation issues caused by mismatched BPF presence macros when pcap-bpf.h is missing.
  * Fixed libpacketdump bug where it was reading past the end of captured IPv6 headers.
  * Fixed several issues in the libpacketdump parser for SCTP.
+ * Fixed assertion failure in traceanon if the cryptopan key is too short.
+ * Fixed compilation error with traceanon if libssl version >= 1.1.0.
+ * Fix bug where the wrong parallel read function would be used in some specific configurations.
 
 
 ## libtrace 4.0.1 (2017-03-01)
