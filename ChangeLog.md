@@ -1,3 +1,16 @@
+## libtrace 4.0.2 (coming soon)
+
+### New Features
+ * Added ability to read pcapng trace files (and convert them into other formats).
+
+### Bug Fixes
+ * Fixed return value bug with pcap_write_packet()
+ * Fixed bad assertion failure when halting parallel programs with SIGINT.
+ * Fixed compilation issues caused by mismatched BPF presence macros when pcap-bpf.h is missing.
+ * Fixed libpacketdump bug where it was reading past the end of captured IPv6 headers.
+ * Fixed several issues in the libpacketdump parser for SCTP.
+
+
 ## libtrace 4.0.1 (2017-03-01)
 
 ### New Features
