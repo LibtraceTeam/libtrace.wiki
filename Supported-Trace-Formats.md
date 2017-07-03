@@ -2,6 +2,7 @@
 | ------ | --- | ----- | ------ | ----- |
 | Live pcap interface | pcapint:\<interface\> | Yes | Yes | |
 | pcap trace file | pcapfile:\<filename\> | Yes | Yes | |
+| pcag-ng trace file | pcapng:\<filename\> | Yes | No | Read support will be added in libtrace 4.0.2 |
 | ERF trace file | erf:\<filename\> | Yes | Yes | |
 | DAG device | dag:\<device location\> | Yes | Yes | Requires DAG hardware capture card and libraries |
 | Native Linux interface | int:\<interface\> | Yes | Yes | Only available on Linux |
@@ -31,8 +32,11 @@ URIs that include a filename usually accept '-' to represent stdin, e.g. `erf:-`
  * `pcapfile` and `pcapint` have been implemented directly within libtrace, whereas `pcap` uses the libpcap API. We recommend against using `pcap` wherever possible.
  * Most pcap-based utilities, including tcpdump, tcptrace and snort, do not support compressed trace files so you may need to decompress the trace first. For example, "zcat foo.pcap.gz | tcpdump -r-" will do this for tcpdump.
 
+#### PCAP NG
+ * `pcapng` refers to the next generation pcap format that is used as the default output format by Wireshark. Libtrace only supports reading this format for now, but write support may be added in the future if there is a demand for it.
+
 #### DAG capture card (dag:)
- * Requires the Dag API from Endace, a division of Emulex.
+ * Requires the Dag API from Endace.
  * Anyone experiencing problems with using DAG cards for libtrace may wish to read over [[our DAG Notes|DAG-Notes]], which describes the libtrace DAG support in more detail.
 
 #### ERF Trace file (erf:)
