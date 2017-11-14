@@ -2,9 +2,11 @@
 
 ### New Features
  * Added ability to read pcapng trace files (and convert them into other formats).
+ * Added input format for receiving and processing packets emitted by an nDAG multicaster.
 
 ### Bug Fixes
- * Fixed return value bug with pcap_write_packet()
+ * Fixed bug that would cause the IPv6 fragment offset to be calculated incorrectly.
+ * Fixed return value bug with pcap_write_packet().
  * Fixed bad assertion failure when halting parallel programs with SIGINT.
  * Fixed compilation issues caused by mismatched BPF presence macros when pcap-bpf.h is missing.
  * Fixed libpacketdump bug where it was reading past the end of captured IPv6 headers.
@@ -12,6 +14,7 @@
  * Fixed assertion failure in traceanon if the cryptopan key is too short.
  * Fixed compilation error with traceanon if libssl version >= 1.1.0.
  * Fix bug where the wrong parallel read function would be used in some specific configurations.
+ * DPDK shared libraries are now correctly detected by the configure script.
 
 
 ## libtrace 4.0.1 (2017-03-01)
