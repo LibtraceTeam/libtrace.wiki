@@ -59,3 +59,32 @@ My typical strategy for each test:
     sudo tracertstats -i 1 bpf:<your main interface>
  * Commit any changes that you had to make to get a clean build and pass all relevant tests back to the rc branch.
  * Don't delete your VM until you've testing *all* candidate systems -- it is possible you might make a change on one system that you want to double check on another.
+
+### Double check that the rc build still builds on your dev machine(s)
+Pull in any changes that were made during testing and make sure you haven't broken anything :)
+
+### Build a distribution tarball
+    make dist
+
+### Copy the tarball to a couple of the testing VMs and make sure you can build directly from the tarball
+Files can get left out of the tarball (e.g. someone forgot to add header files to a Makefile.am), so it's always a good idea to double check that everything required will be distributed.
+
+### Merge the rc branch into master
+
+### Create a release on Github from the master branch
+
+### WAND-specific: put the dist tarball on the research.wand.net.nz website
+The tarball itself goes into voodoo:/home/httpd/research.wand.net.nz/html/software/libtrace/
+
+Update voodoo:/home/httpd/research.wand.net.nz/html/software/libtrace.php to point at the correct file and include the new version number.
+
+### WAND-specific: add a blog post to the WAND website announcing the new release
+Use previous announcement posts as a template. Just mention major changes and bug fixes in the post itself; everything else is covered by linking to the ChangeLog.
+
+### Send an announcement to the libtrace-announce@wand.net.nz mailing list
+Again, use previous announcement posts as a template.
+
+All mail to this list has to be approved by a moderator. At the time of writing, Shane is a moderator.
+
+### Remove the rc branch from the public Github repo.
+  git push origin --delete <rc branch name>
