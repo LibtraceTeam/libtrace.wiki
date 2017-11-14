@@ -46,22 +46,30 @@ My typical strategy for each test:
  * Git clone libtrace.
  * Checkout your rc branch.
  * Bootstrap, configure, make.
- * Keep an eye out for any warnings during the build -- ideally we want no warnings if we can avoid them. Compilers tend to get stricter with each new OS release, so new warnings often appear during this step.
+ * Keep an eye out for any warnings during the build -- ideally we want no warnings if we can avoid them. Compilers tend to get stricter with each new OS release, so new warnings often appear during this step. Don't worry about any warnings from the lexer code though -- the code is auto-generated so there's not much you can do.
  * Fix any build errors or warnings that appeared during the test. If you made any changes, repeat the build step until you get a clean build.
  * sudo make install.
  * Go into the test/ directory within the libtrace source tree.
  * make clean; make.
  * If you are on FreeBSD: install bash and create a symlink from /bin/bash to wherever bash actually ended up being installed.
- * Run ./do-tests.sh -- this tests libtrace's ability to read, write and convert between various file formats. All of the tests should pass on every system -- you'll need to investigate and fix any failures.
+ * Run ./do-tests.sh -- this tests libtrace's ability to read, write and convert between various file formats. All of the tests (except for bzip2 and lzma autodetection, depending on whether you built libwandio with support for these compression formats) should pass on every system -- you'll need to investigate and fix any failures.
  * Run ./do-tests-parallel.sh -- this tests the parallel API when reading from files. All of the tests should pass on every system -- you'll need to investigate and fix any failures.
  * Run sudo ./do-live-tests.sh -- this tests reading packets using a small selection of the live formats. These tests should work on Linux systems but you'll get some failures on anything else (specifically, pcapint: should work on any system but int: and ring: are Linux-specific).
  * If on !Linux, also try testing the bpf: format by running:
     sudo tracertstats -i 1 bpf:<your main interface>
- * Commit any changes that you had to make to get a clean build and pass all relevant tests back to the rc branch.
- * Don't delete your VM until you've testing *all* candidate systems -- it is possible you might make a change on one system that you want to double check on another.
+ * Commit any changes that you had to make to get a clean build and pass all relevant tests back to the rc branch. Make sure you configure your git user name and email on the VM first!
+ * Don't delete your VM until you've finished the release -- it is possible you might make a change on one system that you want to double check on another.
+
+### If possible, perform a test build on a host with the latest DPDK release (and compatible NIC).
+Use tracertstats to perform at least a cursory test that libtrace can capture from DPDK without segfaulting or immediately failing.
+
+### If possible, perform a test build on a host with a DAG card with the most recent drivers available.
+Again, use tracertstats to perform at least a cursory test that libtrace can capture from DAG without segfaulting or immediately failing.
+
+It would also be worth ensuring that nDAG still works, provided you have access to the code that can generate nDAG output.
 
 ### Double check that the rc build still builds on your dev machine(s)
-Pull in any changes that were made during testing and make sure you haven't broken anything :)
+Pull in any changes that were made during testing and make sure you haven't broken anything obvious :)
 
 ### Build a distribution tarball
     make dist
