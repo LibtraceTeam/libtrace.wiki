@@ -17,6 +17,7 @@
 | Legacy DAG NZIX trace file | legacynzix:\<filename\> | Yes | No | |
 | ATM cell header trace file | atmhdr:\<filename\> | Yes | No | |
 | RT network protocol | rt:\<host\>:\<port\> | Yes | No | |
+| nDAG protocol | ndag:\<interface>,<multicast group>,<port>\> | Yes | No | |
 
 Libtrace input and output sources are specified using URIs which describe both the format and location of the trace, interface or device in question.
 To do so, simply append the location of the trace file, interface or device to the URI for the appropriate format as specified in the table above.
@@ -68,5 +69,10 @@ For more information please read over [[the DPDK Notes|DPDK-Notes---Experimental
 #### RT protocol
  * libtrace does not (yet?) support RT output.
  * The protocol specification may eventually be made available so people can write their own servers.
+
+#### Network DAG (nDAG)
+ * libtrace does not support nDAG output.
+ * This format is designed to receive ERF records over a network from a host running an nDAG multicaster (software currently in development and unavailable publicly).
+ * nDAG works best when used with the parallel API.
 
 
