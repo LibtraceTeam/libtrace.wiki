@@ -94,5 +94,7 @@ Again, use previous announcement posts as a template.
 
 All mail to this list has to be approved by a moderator. At the time of writing, Shane is a moderator.
 
-### Remove the rc branch from the public Github repo.
+### Remove the rc branch from the public Github repo
     git push origin --delete <rc branch name>
+
+### Replace 'coming soon' on the Changelog with the actual release date
