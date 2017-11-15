@@ -17,7 +17,7 @@
 | Legacy DAG NZIX trace file | legacynzix:\<filename\> | Yes | No | |
 | ATM cell header trace file | atmhdr:\<filename\> | Yes | No | |
 | RT network protocol | rt:\<host\>:\<port\> | Yes | No | |
-| nDAG protocol | ndag:\<interface>,<multicast group>,<port>\> | Yes | No | |
+| nDAG protocol | ndag:\<interface\>,\<multicast group\>,\<port\> | Yes | No | |
 
 Libtrace input and output sources are specified using URIs which describe both the format and location of the trace, interface or device in question.
 To do so, simply append the location of the trace file, interface or device to the URI for the appropriate format as specified in the table above.
