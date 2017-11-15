@@ -78,6 +78,7 @@ Pull in any changes that were made during testing and make sure you haven't brok
 Files can get left out of the tarball (e.g. someone forgot to add header files to a Makefile.am), so it's always a good idea to double check that everything required will be distributed.
 
 ### Merge the rc branch into master
+Don't forget to push master back to the public repo!
 
 ### Create a release on Github from the master branch
 
