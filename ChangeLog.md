@@ -1,4 +1,4 @@
-## libtrace 4.0.2 (coming soon)
+## libtrace 4.0.2 (2017-11-15)
 
 ### New Features
  * Added ability to read pcapng trace files (and convert them into other formats).
