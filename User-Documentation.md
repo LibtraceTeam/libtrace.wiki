@@ -1,5 +1,6 @@
 * [[Installing Libtrace | Installing-Libtrace]]
 * [[FAQ]]
+* [[Libtrace Tutorial | Tutorial]]
 * [[Supported Trace Formats | Supported-Trace-Formats]]
   + [[Notes on Libtrace DAG Support | DAG-Notes]]
   + [[Notes on Libtrace DPDK Support | DPDK-Notes---Experimental]]
