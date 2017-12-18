@@ -9,7 +9,7 @@ The tutorial was split into four sections:
 The source code examples referenced in the slide decks are also [available for download](http://www.wand.net.nz/~salcock/pdcat08/codedemo). The example programs are also included in the examples/ directory in libtrace releases from 3.0.7 onwards.
 
 A more up-to-date and more concise alternative are the lectures that I give to our 4th-year networking students:
- * [Passive Measurement with Libtrace](http://www.wand.net.nz/~salcock/libtrace/libtrace_01.pdf)
- * [Libtrace Programming](http://www.wand.net.nz/~salcock/libtrace/libtrace_02plus.pdf)
+ * [Passive Measurement with Libtrace](http://www.wand.net.nz/~salcock/libtrace/libtrace2016.pdf)
+
 
 This wiki also includes a HOWTO for libtrace users who are looking to learn how to use the new parallel libtrace API: [[Parallel Libtrace HOWTO | Parallel-Libtrace-HOWTO]].
