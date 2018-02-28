@@ -1,3 +1,30 @@
+## libtrace 4.0.3 (soon!)
+
+### New Features
+ * Added new API function: `trace_get_perpkt_thread_id()`, which allows callers to get the ID number of the packet processing thread that they are currently in.
+ * Message Queue data structure API is now publicly exported.
+ * Toeplitz Hash API is now publicly exported.
+ * Added dpdkndag: capture format, which allows a libtrace program to capture and parse nDAG records that are intercepted on a DPDK-capable interface.
+ * Moved `trace_prepare_packet()` into the external API.
+
+### Bug Fixes
+ * Fixed bug where captures from GRE tunnel interfaces would fail due to unknown ARPHRD type.
+ * Fixed problems when reading ERF provenance records from a DAG or ERF source -- thanks to Anthony Coddington at Endace for resolving this issue.
+ * Fixed bug where nDAG packets could be corrupted if all of the receive buffers are full.
+ * Fixed assertion failure when libwandio fails but does not set errno to a useful value -- thanks to Robert Zeh for patching this bug.
+ * Fixed minor memory leak when a user does not provide a hash function when calling `trace_set_hasher()`.
+ * Fixed missing `pthread_spinlock.h` error that occurred whenever a user tried to include message_queue.h or ring_buffer.h.
+ * Fixed bug where some key data structures were not initialised when doing DPDK output.
+ * Fixed bug where DPDK memory buffers were too small to hold a full packet, causing payload to be truncated.
+ * Fixed uninitialised write index in format_ndag, which could cause some nDAG captures to appear corrupt.
+
+### Improvements
+ * Updated `dag:` format to use the 64 bit API -- this means that we can support capture on DAG streams that have large amounts of memory attached.
+ * Improved nDAG performance by avoiding unnecessary calls to recvmmsg when there is no data available on the socket.
+ * Improved nDAG performance by caching the byteswapped versions of some frequently accessed fields.
+ * `tracertstats` will now handle SIGINT and SIGTERM signals cleanly.
+
+
 ## libtrace 4.0.2 (2017-11-15)
 
 ### New Features
