@@ -1,4 +1,4 @@
-## libtrace 4.0.3 (soon!)
+## libtrace 4.0.3 (2018-03-02)
 
 ### New Features
  * Added new API function: `trace_get_perpkt_thread_id()`, which allows callers to get the ID number of the packet processing thread that they are currently in.
