@@ -1,3 +1,30 @@
+## libtrace 4.0.4 (coming soon)
+
+### New Features
+ * Added `trace_increment_packet_refcount()` and `trace_decrement_packet_refcount()` functions to the parallel API. These functions can be used to track references to a libtrace packet across multiple threads, so that a shared packet can be released once all threads have finished with it. Packets where the reference count is decremented to zero are automatically released.
+ * Add new built-in data structure: simple circular buffer.
+ * Added new format for receiving and decoding packets encapsulated in the ETSI Lawful Intercept streaming format (requires libwandder).
+ * Added support for decoding ETSI Lawful Intercept records to libpacketdump (requires libwandder).
+ * Add `trace_flush_output()` API function to force a libtrace output to dump any buffered output to disk. Flushed files may still not be properly readable afterwards, but this will help give the appearance that the output file is growing in situations where the output rate is slow.
+
+### Bug Fixes
+ * Fixed bug in `ndag:` which was causing the stream to be treated as inactive when there are buffered records available.
+ * Fixed build errors caused by `pthread_attr_setaffinity_np()` being a glibc-only extension -- thanks to Tim Dawson for contributing this patch.
+ * Fixed bug where uninitialised internal message queues were being destroyed -- thanks to EaseTheWorld for reporting this.
+ * Fixed lack of error being returned when a user tries to change the number of perpkt threads on a paused trace.
+ * Fixed problems in tracereplay caused by trying to replay packets with no contents (e.g. meta-data records).
+ * Fix bug where packets received via a `ring:` interface were being released twice.
+ * Fix rounding error in `trace_event_trace()` which would cause sleep intervals to be rounded down to zero.
+ * Fix rounding error in `pcapng_get_timespec()` which would cause all packet timestamps to be truncated to the previous second.
+ * Fix deadlock when calling `trace_pstop()` on a trace that has already been stopped.
+ * Fix bug where two concurrent `ring:` inputs would be assigned to the same fanout group, causing the second input to fail to start. 
+ * Fixed errors in manpages for tracesplit, traceanon and tracemerge (regarding the correct names for the various compression methods) -- thanks to Hendrik Leppelsack for reporting this problem.
+ * Fixed some uninitialised memory errors when valgrinding a parallel libtrace program.
+
+### Improvements
+ * Updated DPDK support to be able to compile against DPDK 18.02.1
+ * tracereplay is now able to reduce inter-packet gaps in the replayed stream by a user-specified speedup factor, so the trace can be replayed faster but with the same relative gaps between packets.
+
 ## libtrace 4.0.3 (2018-03-02)
 
 ### New Features
