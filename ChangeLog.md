@@ -1,5 +1,7 @@
 ## libtrace 4.0.4 (coming soon)
 
+NOTE: libwandio 1.0.5 is required to build this version of libtrace. Older versions of libwandio will not work.
+
 ### New Features
  * Added `trace_increment_packet_refcount()` and `trace_decrement_packet_refcount()` functions to the parallel API. These functions can be used to track references to a libtrace packet across multiple threads, so that a shared packet can be released once all threads have finished with it. Packets where the reference count is decremented to zero are automatically released.
  * Add new built-in data structure: simple circular buffer.
@@ -20,6 +22,9 @@
  * Fix bug where two concurrent `ring:` inputs would be assigned to the same fanout group, causing the second input to fail to start. 
  * Fixed errors in manpages for tracesplit, traceanon and tracemerge (regarding the correct names for the various compression methods) -- thanks to Hendrik Leppelsack for reporting this problem.
  * Fixed some uninitialised memory errors when valgrinding a parallel libtrace program.
+ * Fixed potential buffer overruns in pcapng reading code.
+ * Fixed bug that was preventing `trace_pstop()` from working as intended on `pcapint:`.
+ * Fixed potential build errors relating to the absence (or not) of `strndup()`, `strncasecmp()` and `snprintf()`.
 
 ### Improvements
  * Updated DPDK support to be able to compile against DPDK 18.02.1
