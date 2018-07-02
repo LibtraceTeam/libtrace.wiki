@@ -1,4 +1,4 @@
-## libtrace 4.0.4 (coming soon)
+## libtrace 4.0.4 (2018-07-02)
 
 NOTE: libwandio 1.0.5 is required to build this version of libtrace. Older versions of libwandio will not work.
 
