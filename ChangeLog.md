@@ -1,6 +1,6 @@
 ## libtrace 4.0.4 (2018-07-02)
 
-NOTE: libwandio 1.0.5 is required to build this version of libtrace. Older versions of libwandio will not work.
+NOTE: libwandio 4.0.0 is required to build this version of libtrace. Older versions of libwandio will not work.
 
 ### New Features
  * Added `trace_increment_packet_refcount()` and `trace_decrement_packet_refcount()` functions to the parallel API. These functions can be used to track references to a libtrace packet across multiple threads, so that a shared packet can be released once all threads have finished with it. Packets where the reference count is decremented to zero are automatically released.
