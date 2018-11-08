@@ -1,3 +1,21 @@
+## libtrace 4.0.5 (soon!)
+
+### Bug fixes
+ * Fixed bug where clients would obtain an exclusive lock on an nDAG multicast group.
+ * Fixed bogus payload length calculations on outgoing packets when the IP length field is filled in by the NIC prior to sending.
+ * Fixed bug where any non-negative return value other than zero from a pstart callback would be treated as an error.
+ * Fixed bug where packets that have been invalidated by a call to `trace_ppause()` are still treated as valid.
+ * Fixed bug where parallel `ring:` inputs would assert fail when the input is halted.
+ * Reduced likelihood of dropping packets on an `ndag:` input during initialisation phase.
+ * Fixed build error for DPDK format due to missing header file.
+ * Fix race condition that can occur when two threads attempt to call `trace_create()` or `trace_create_dead()` at the same time.
+
+## Improvements
+ * Improved `etsilive:` decoding performance.
+ * Avoid invalidating packets received via `ring:` following a pause until the trace is restarted.
+ * Added caching for packet framing length.
+
+
 ## libtrace 4.0.4 (2018-07-02)
 
 NOTE: libwandio 4.0.0 is required to build this version of libtrace. Older versions of libwandio will not work.
