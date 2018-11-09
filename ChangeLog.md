@@ -1,4 +1,4 @@
-## libtrace 4.0.5 (soon!)
+## libtrace 4.0.5 (2018-11-09)
 
 ### Bug fixes
  * Fixed bug where clients would obtain an exclusive lock on an nDAG multicast group.
