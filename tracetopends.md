@@ -10,6 +10,9 @@
                  [ -s ]
                  [ -d ]
                  [ -p ]
+                 [ -t threadcount ]
+                 [ -S ]
+                 [ -D ]
                  [ -h ]
                  inputuri ...
 
@@ -41,6 +44,16 @@
  `-h `
    Print help information.
 
+The following options were added in libtrace 4.0.6:
+
+ `-t`
+   Use `threadcount` threads for processing packets.
+
+ `-S`
+   Ignore all source addresses.
+
+ `-D`
+   Ignore all destination addresses.
 
 #### Applications
 Print the 20 IPv4 addresses that are sending the most traffic:
