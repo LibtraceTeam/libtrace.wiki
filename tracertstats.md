@@ -4,6 +4,7 @@
     tracertstats  [ -f | --filter bpf ] [ -i | --interval interval ] 
         [ -c | --count count ] [ -o | --output-format csv,txt,png,html ] 
         [ -N | --nobuffer ] [ -m | --merge-inputs ] [ -t | --threads threadcount ]
+        [ -d | --report-drops ]
         inputuri...
 
 #### Options
@@ -29,6 +30,9 @@
 
  `-t, --threads`
    Use __threadcount__ processing threads. Defaults to 4 processing threads. Bear in mind that setting this number too high will decrease performance if there is not enough work to keep all the threads occupied.
+
+ `-d, --report-drops`
+   Include cumulative counts of the number of dropped and missing packets on each line of output. Dropped packets are packets that are dropped by the capture device. Missing packets are packets that were captured successfully but were not processed by tracertstats (occurs with multi-host capture setups like `ndag`). Option was added in libtrace 4.0.6.
 
 #### Output Formats
  `txt`
