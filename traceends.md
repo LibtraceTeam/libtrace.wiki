@@ -5,6 +5,9 @@
                 [ -f | --filter exp ]
                 [ -A | --address addrtype ]
                 [ -h | --help ]
+                [ -t | --threads threadcount ]
+                [ -S | --ignore-source ]
+                [ -D | --ignore-dest ]
                 inputuri ...
 
 #### Options
@@ -16,6 +19,17 @@
 
  `-h, --help`
    Print help information.
+
+The following options were added in libtrace 4.0.6:
+
+ `-t, --threads`
+   Use `threadcount` threads for processing packets.
+
+ `-S, --ignore-source`
+   Ignore all source addresses.
+
+ `-D, --ignore-dest`
+   Ignore all destination addresses.
 
 #### Output
 Output is written to stdout in columns separated by blank space.
