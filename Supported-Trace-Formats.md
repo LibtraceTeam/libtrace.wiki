@@ -2,7 +2,7 @@
 | ------ | --- | ----- | ------ | ----- |
 | Live pcap interface | pcapint:\<interface\> | Yes | Yes | |
 | pcap trace file | pcapfile:\<filename\> | Yes | Yes | |
-| pcag-ng trace file | pcapng:\<filename\> | Yes | No | Read support will be added in libtrace 4.0.2 |
+| pcag-ng trace file | pcapng:\<filename\> | Yes | Yes | Read support added in libtrace 4.0.2, write support added in libtrace 4.0.6 |
 | ERF trace file | erf:\<filename\> | Yes | Yes | |
 | DAG device | dag:\<device location\> | Yes | Yes | Requires DAG hardware capture card and libraries |
 | Native Linux interface | int:\<interface\> | Yes | Yes | Only available on Linux |
@@ -35,7 +35,7 @@ URIs that include a filename usually accept '-' to represent stdin, e.g. `erf:-`
  * Most pcap-based utilities, including tcpdump, tcptrace and snort, do not support compressed trace files so you may need to decompress the trace first. For example, "zcat foo.pcap.gz | tcpdump -r-" will do this for tcpdump.
 
 #### PCAP NG
- * `pcapng` refers to the next generation pcap format that is used as the default output format by Wireshark. Libtrace only supports reading this format for now, but write support may be added in the future if there is a demand for it.
+ * `pcapng` refers to the next generation pcap format that is used as the default output format by Wireshark. 
 
 #### DAG capture card (dag:)
  * Requires the Dag API from Endace.
@@ -73,7 +73,7 @@ For more information please read over [[the DPDK Notes|DPDK-Notes---Experimental
 
 #### Network DAG (nDAG)
  * libtrace does not support nDAG output.
- * This format is designed to receive ERF records over a network from a host running an nDAG multicaster (software currently in development and unavailable publicly).
+ * This format is designed to receive ERF records over a network from a host running an nDAG multicaster (software currently in development and not yet available publicly).
  * nDAG works best when used with the parallel API.
 
 #### Network DAG over DPDK (dpdkndag:)
