@@ -1,3 +1,27 @@
+## libtrace 4.0.6 (soon)
+
+### New features
+ * Added write support for `pcapng:` format.
+
+### Bug fixes
+ * Fixed incorrect counting of input sources when using `etsilive:` for reading packets.
+ * Fixed bug where `trace_event()` API was ignoring all received packets.
+ * Fixed bug where `tracereplay` would segfault.
+ * Fixed packet corruption bug in tracesplit when using the "jump to IP header" mode (#60).
+ * Fixed bug where we could end up trying to close a NULL pcap output.
+ * Fixed build problems when building with dpdk enabled (#86).
+ * Fixed bug that was causing `recvmmsg` detection to fail at configure time.
+ * Fixed bug where ETSI live sockets created later on are uninitialised.
+ * Fixed memory leak when using BPF filters with `ring:` inputs (#87).
+
+### Improvements
+ * Replaced numerous internal assertion checks with error return values instead, i.e. instead of a libtrace function assert failing and crashing your program, it will now return an error (or set the error status on the trace) and allow the user to deal with the error however they want.
+ * Similarly, tidied up some of the error messaging to be clearer about what has gone wrong and added a variety of new error types.
+ * Improved `ring:` read performance when used with the parallel API by reading multiple packets per function call.
+ * Added option to report numbers of dropped and missing packets (cumulative) in `tracertstats`.
+ * Ported `traceends` and `tracetopends` to use the parallel API.
+ * Improvements to `ndag` packet reading performance.
+
 ## libtrace 4.0.5 (2018-11-09)
 
 ### Bug fixes
