@@ -13,6 +13,7 @@
  * Fixed bug that was causing `recvmmsg` detection to fail at configure time.
  * Fixed bug where ETSI live sockets created later on are uninitialised.
  * Fixed memory leak when using BPF filters with `ring:` inputs (#87).
+ * Fixed a variety of potential crashes and buffer overflows revealed by Perry's fuzzing experiments (#90, #91, #92, #93, #94, #95, #97)
 
 ### Improvements
  * Replaced numerous internal assertion checks with error return values instead, i.e. instead of a libtrace function assert failing and crashing your program, it will now return an error (or set the error status on the trace) and allow the user to deal with the error however they want.
