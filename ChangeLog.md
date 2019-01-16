@@ -1,4 +1,4 @@
-## libtrace 4.0.6 (soon)
+## libtrace 4.0.6 (2019-01-16)
 
 ### New features
  * Added write support for `pcapng:` format.
@@ -7,7 +7,7 @@
  * Fixed incorrect counting of input sources when using `etsilive:` for reading packets.
  * Fixed bug where `trace_event()` API was ignoring all received packets.
  * Fixed bug where `tracereplay` would segfault.
- * Fixed packet corruption bug in tracesplit when using the "jump to IP header" mode (#60).
+ * Fixed packet corruption bug in `tracesplit` when using the "jump to IP header" mode (#60).
  * Fixed bug where we could end up trying to close a NULL pcap output.
  * Fixed build problems when building with dpdk enabled (#86).
  * Fixed bug that was causing `recvmmsg` detection to fail at configure time.
