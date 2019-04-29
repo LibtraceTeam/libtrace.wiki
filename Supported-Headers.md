@@ -23,6 +23,8 @@ How to get these headers: `trace_get_layer2()` (libtrace 3.0.4+)
 
 How to skip one of these headers: `trace_get_payload_from_layer2()` (libtrace 3.0.4+)
 
+In libtrace 4.0.7, we added a new API for [[easily inspecting all additional layer 2 and 2.5 headers after the first one | Layer-2-Header-Inspection-API]] without having to walk each header individually.
+
 Supported headers:
  * 802.11 (aka Wifi)
  * 802.3 (aka Ethernet II)
