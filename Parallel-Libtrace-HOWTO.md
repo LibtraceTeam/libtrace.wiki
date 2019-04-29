@@ -25,5 +25,6 @@ We recommend that you read through the following sections, in order, before star
 * [[Custom Messages | Parallel-Libtrace-HOWTO:-Custom-Messages]]
 * [[Pausing and Resuming Callbacks | Parallel-Libtrace-HOWTO:-Pausing-and-Resuming-Callbacks]]
 * [[First Packet Callback | Parallel-Libtrace-HOWTO:-First-Packet-Callback]]
+* [[Meta Packet Callback | Parallel-Libtrace-HOWTO:-Meta-Packet-Callback]]
 * [[Stopping | Parallel-Libtrace-HOWTO:-Stopping]]
 * [[Useful Examples | Parallel-Libtrace-HOWTO:-Examples]]
