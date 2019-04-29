@@ -81,6 +81,6 @@ For more information please read over [[the DPDK Notes|DPDK-Notes---Experimental
  * Capture only, no output support.
  * This format allows users to use a DPDK-capable interface to intercept and decode ERF records being exported by an nDAG multicaster.
 
-#### TZSP (tzsplive:)
+#### TZSP streams (tzsplive:)
  * When reading, the host and port refer to the interface and port that you want to listen on for TZSP-encapsulated packets.
  * When writing, the host and port refer to the TZSP listener that you want to transmit the encapsulated packets to.
