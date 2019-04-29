@@ -51,4 +51,4 @@ static void resume_processing(libtrace_t *trace, libtrace_thread_t *thread,
 
 Many libtrace programs won't need to support pausing and restarting, so only add these callbacks if you think we are going to need them.
 
-There is one last callback to cover before we finish: [[the first packet callback | Parallel-Libtrace-HOWTO:-First-Packet-Callback]].
+The next callback that we will introduce is [[the first packet callback | Parallel-Libtrace-HOWTO:-First-Packet-Callback]].
