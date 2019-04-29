@@ -9,6 +9,8 @@
 * [[Useful Filter Expressions | Filter-Expressions]]
 * [[Porting to Libtrace 3 | Porting-to-Libtrace-3]]
 * [[Parallel Libtrace HOWTO | Parallel-Libtrace-HOWTO]]
+* [[Libtrace Meta Data API | Libtrace-Meta-Data-API]]
+* [[Layer 2 Header Inspection API | Layer-2-Header-Inspection-API]]
 * [[Using Libtrace with Wireless Traces | Wireless-Traces]]
 * [Public API documentation (generated via Doxygen)](http://research.wand.net.nz/software/libtrace-docs/html/libtrace_8h.html)
 
