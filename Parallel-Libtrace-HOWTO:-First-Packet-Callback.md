@@ -33,4 +33,4 @@ static void first_packet(libtrace_t *trace, libtrace_thread_t *thread,
 
 The fourth argument to `trace_get_first_packet()` is a struct timeval **, which can be used to get the time when the first packet was read by libtrace (in real time, not trace time). It is an optional argument, hence we set it to NULL.
 
-The next type of callback that we are going to discuss allows you to provide custom processing code for any meta-data records that are encountered within the input trace / stream. Move on to learn more about [[meta packet callbacks | Parallel-Libtrace-HOWTO:-Meta-Packet-Callbacks]].
+The next type of callback that we are going to discuss allows you to provide custom processing code for any meta-data records that are encountered within the input trace / stream. Move on to learn more about [[meta packet callbacks | Parallel-Libtrace-HOWTO:-Meta-Packet-Callback]].
