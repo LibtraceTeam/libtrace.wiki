@@ -19,6 +19,7 @@
 | RT network protocol | rt:\<host\>:\<port\> | Yes | No | |
 | nDAG protocol | ndag:\<interface\>,\<multicast group\>,\<port\> | Yes | No | |
 | nDAG protocol via DPDK | dpdkndag:\<PCI address\> | Yes | No | Only available on Linux -- experimental (requires additional setup) |
+| TZSP | tzsplive:\<host\>:\<port\> | Yes | Yes | Added in libtrace 4.0.7 |
 
 Libtrace input and output sources are specified using URIs which describe both the format and location of the trace, interface or device in question.
 To do so, simply append the location of the trace file, interface or device to the URI for the appropriate format as specified in the table above.
@@ -79,3 +80,7 @@ For more information please read over [[the DPDK Notes|DPDK-Notes---Experimental
 #### Network DAG over DPDK (dpdkndag:)
  * Capture only, no output support.
  * This format allows users to use a DPDK-capable interface to intercept and decode ERF records being exported by an nDAG multicaster.
+
+#### TZSP (tzsplive:)
+ * When reading, the host and port refer to the interface and port that you want to listen on for TZSP-encapsulated packets.
+ * When writing, the host and port refer to the TZSP listener that you want to transmit the encapsulated packets to.
