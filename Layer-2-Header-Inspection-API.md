@@ -1,3 +1,5 @@
+**This API was added in libtrace 4.0.7**
+
 The layer 2 header inspection API is aimed at making it easier for users to explore the variety of headers that can appear between a convention layer 2 header (like Ethernet) and the IP header, without having to write code to explicitly walk through each header individually.
 
 The core of this API is built around two structures and two function calls:
