@@ -1,3 +1,5 @@
+**This API was added in libtrace 4.0.7**
+
 On this page, we attempt to explain how libtrace can be used to explore meta-data that is either attached to packets or included in the packet stream as separate records.
 
 Note that only a handful of formats support this type of meta-data (most notably pcap-ng and ERF).
