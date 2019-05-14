@@ -7,18 +7,5 @@ trace.c figures out which format function should be used to perform the requeste
 
 Some helper functions for format files are in format_helper.c.  This is probably poorly named.
 
-## wandio files
-These are found in libwandio/ior_\*.c and libwandio/iow-\*.c.  These methods say how to read traces, they are built in a pipeline in wandio.c.  
-
-ior_\*.c deals with reading files.
-
-iow_\*.c deals with writing files.
-
-wandio.c deals with building up pipelines of ior/iow modules to decompress/compress a file by figuring out what modules need to be called in what order.
-
-Some interesting ior_\* modules are ior_peek, which lets you "peek" into a packet without reading/consuming the data.  This can be used to read ahead to find magic(5).  ior_thread.c will place things before it in the pipeline in a seperate thread.  This can be used to move compression and IO off the main thread.
-
-An interesting iow_\* module are iow_thread which moves everything after it into a separate thread.  This can be used to do compression and writing on a separate thread, rather than holding up the main program.
-
-## protocol files
+## protocol decoding files
 These are called protocol_\*.c or link_\*.c and handle the protocol decoding logic in libtrace.
