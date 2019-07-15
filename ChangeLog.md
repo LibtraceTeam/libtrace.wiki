@@ -1,3 +1,12 @@
+## libtrace 4.0.9 (soon)
+
+### Bug fixes
+ * Fixed `traceanon` build error on systems that did not have libcrypto installed.
+ * Fixed DPDK detection in `configure` when the DPDK package was installed on either Debian buster and Ubuntu disco.
+ * Updated DPDK code to compile against more recent DPDK releases, such as 18.11.
+ * Fixed segmentation fault when failing to open a DAG device.
+ * Fixed issue where a `pcapng` packet that does not match any of our known data types ends up having an uninitialised data type.
+
 ## libtrace 4.0.8 (2019-07-01)
 
 ### New features
