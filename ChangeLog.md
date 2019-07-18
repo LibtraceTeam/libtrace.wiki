@@ -7,6 +7,7 @@
  * Fixed segmentation fault when failing to open a DAG device.
  * Fixed issue where a `pcapng` packet that does not match any of our known data types ends up having an uninitialised data type.
  * Fix some compilation errors when using DPDK on FreeBSD (may still be linking problems if you have built DPDK using the ports tree, though).
+ * Fix infinite decoding loop if libpacketdump sees an SCTP option with a length of zero.
 
 ## libtrace 4.0.8 (2019-07-01)
 
