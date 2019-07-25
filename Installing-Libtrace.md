@@ -37,7 +37,8 @@ Run the following commands:
     enabled=1
     EOF
 
-    sudo yum install libtrace4-devel libtrace4-tools
+    sudo yum install libtrace4-devel
+    sudo yum install libtrace4-tools
 
 ### Fedora
 
@@ -66,7 +67,8 @@ Run the following commands:
     enabled=1
     EOF
 
-    sudo dnf install libtrace4-devel libtrace4-tools
+    sudo dnf install libtrace4-devel
+    sudo dnf install libtrace4-tools
 
 ## Building from source
 
