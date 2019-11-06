@@ -1,3 +1,15 @@
+## libtrace 4.0.10 (2019-11-06)
+
+### New features
+ * Added new API function (`trace_get_errstr()`) which will map a given libtrace error number to a printable error message.
+
+### Bug fixes
+ * Fixed `SIOCGSTAMP undeclared` error when building against newer Linux kernels.
+ * Fixed corruption bug when running multiple concurrent `etsilive:` input processes.
+
+### Improvements
+ * Bumped TTL of nDAG multicast group joining messages to 4, so they can be routed outside of the immediate subnet (i.e. through the host when libtrace is run within a container).
+
 ## libtrace 4.0.9 (2019-07-18)
 
 ### Bug fixes
