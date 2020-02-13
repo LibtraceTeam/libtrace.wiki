@@ -1,4 +1,4 @@
-## libtrace 4.0.11 (soon)
+## libtrace 4.0.11 (2020-02-13)
 ### Bug fixes
   * Fix bug where trace_apply_filter() would not work correctly with a parallel trace input.
   * Fix bug where non-parallel ETSI programs would fail to halt nicely.
