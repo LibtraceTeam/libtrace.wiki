@@ -20,6 +20,7 @@
 * [[tracediff]]
 * [[traceends]]
 * [[tracefilter]]
+* [[tracemcast]]
 * [[tracemerge]]
 * [[tracepktdump]]
 * [[tracereplay]]
