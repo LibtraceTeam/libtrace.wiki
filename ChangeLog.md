@@ -1,3 +1,15 @@
+## libtrace 4.0.12 (2020-03-27)
+### New features
+  * Added new tool for multicasting captured packets from a single capture source to multiple clients: `tracemcast`.
+  * Updated libtrace and libpacketdump to be able to parse tagged packets produced by the `corsarotagger` software.
+
+### Bug fixes
+  * Fix packet truncation bug when a packet has a larger capture length than wire length due to the addition of post-capture meta-data.
+
+### Improvements
+  * Minor performance improvement when calling `trace_get_wire_length()` on a packet multiple times.
+
+
 ## libtrace 4.0.11 (2020-02-13)
 ### Bug fixes
   * Fix bug where trace_apply_filter() would not work correctly with a parallel trace input.
