@@ -1,3 +1,23 @@
+## libtrace 4.0.13 (soon)
+### New features
+ * Added support for DPDK vdevs as a libtrace input and output format.
+
+### Bug fixes
+ * Fix segfault in libpacketdump when the next header is incorrectly inferred to be a meta-data header.
+ * Fix misleading display of Netacq-Edge polygon IDs in libpacketdump.
+ * DPDK: separate snap length calculation from buffer size calculation.
+ * DPDK: resolve issues with feature detection in cases where the device fails to initialise; also only enable features if they are supported by the underlying device.
+ * DPDK: fix linking problems when using a system version of DPDK.
+ * Fix bugs that occur when a dedicated hasher thread is used with a parallel input format.
+ * Fix bug where tracesplit would attempt to gather statistics from a destroyed trace object.
+ * DPDK: Fix issue where the initial packets were not being transmitted when using dpdk as an output format.
+ * DPDK: Make sure shared memory and huge pages are properly removed once libtrace stops.
+
+### Improvements
+ * `tracereplay` can now replay raw IP traces onto Ethernet links (by substituting in a fake Ethernet header).
+ * Updated DPDK support to work with DPDK 19.11 and 20.02.
+ * DPDK: improve error messaging so that libtrace errors are distinct from internal DPDK error messages.
+
 ## libtrace 4.0.12 (2020-03-27)
 ### New features
   * Added new tool for multicasting captured packets from a single capture source to multiple clients: `tracemcast`.
