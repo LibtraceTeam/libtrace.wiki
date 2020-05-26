@@ -1,4 +1,4 @@
-## libtrace 4.0.13 (soon)
+## libtrace 4.0.13 (2020-05-26)
 ### New features
  * Added support for DPDK vdevs as a libtrace input and output format.
 
