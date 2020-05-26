@@ -7,7 +7,8 @@
 | DAG device | dag:\<device location\> | Yes | Yes | Requires DAG hardware capture card and libraries |
 | Native Linux interface | int:\<interface\> | Yes | Yes | Only available on Linux |
 | Native Linux interface (ring buffers) | ring:\<interface\> | Yes | Yes | Only available on Linux -- requires Libtrace 3.0.16 or later |
-| Intel Data Plane Development Kit (DPDK) | dpdk:\<PCI address\> | Yes | Yes | Only available on Linux -- experimental (requires additional setup) |
+| Data Plane Development Kit (DPDK) | dpdk:\<PCI address\> | Yes | Yes | Requires a DPDK compatible NIC + additional setup |
+| Data Plane Development Kit (DPDK) virtual device | dpdkvdev:\<device type\>,iface=\<device name\> | Yes | Yes | 
 | Native BSD interface | bpf:\<interface\> | Yes | No | Only available on BSD or Mac OS X |
 | TSH trace file | tsh:\<filename\> | Yes | No | |
 | FR+ trace file | fr+:\<filename\> | Yes | No | |
@@ -57,13 +58,18 @@ URIs that include a filename usually accept '-' to represent stdin, e.g. `erf:-`
  * Provides much better performance than int:. To use, you must provide the full URI when describing the input source (e.g. "ring:eth0", rather than just "eth0").
  * Supports all the same features as int:
 
-#### Intel Data Plane Development Kit (dpdk:) - This format is currently experimental
- * Requires Intel DPDK to be installed and kernel modules to be loaded
+#### Data Plane Development Kit (dpdk:)
+ * Requires DPDK to be installed and kernel modules to be loaded
  * Better performance than int: and ring: under the correct conditions.
  * Binds to a single CPU core and polls on a buffer, this means waiting for a packet uses 100% CPU on that bound core.
  * You can only use a single instance of the dpdk: format at a given time - that is you can listen to a single interface or write to a single interface but not both.
 
 For more information please read over [[the DPDK Notes|DPDK-Notes---Experimental]], which describes the libtrace DPDK support in more detail.
+
+#### Data Plane Development Kit virtual devices (dpdkvdev:)
+ * Allows use of DPDK on a virtual interface, e.g. for experimenting with DPDK without actual DPDK-compatible hardware (or having to assign interfaces to DPDK).
+ * "device type" refers to the name of the software driver that you want to use on your virtual interface, such as `net_pcap0` for the pcap driver or `net_tap0` for the TAP driver.
+ * "device name" is the name of the virtual device you want to capture packets from (or write packets to). This interface must already exist on your system as a `veth` interface. See https://github.com/LibtraceTeam/libtrace/blob/master/test/netns-env.sh for an example on how to create virtual devices on Linux.
 
 #### BSD BPF Interface (bpf:)
  * Currently supports capture, but not writing.
