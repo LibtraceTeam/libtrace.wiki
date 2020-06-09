@@ -1,6 +1,6 @@
 ## Notes on Librace XDP Support
 
-This page describes the Libtrace XDP support. 
+This page describes the Libtrace XDP support. **_This format is considered experimental._**
 
 XDP (eXpress Data Path) is an eBPF based high-performance data path designed as an alternative to DPDK. Libtrace uses XDP to redirect packets directly to userspace applications bypassing the kernel IP stack altogether.  
 
