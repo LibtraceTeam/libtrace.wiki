@@ -87,7 +87,9 @@ Optional Software:
  * libssl-dev (for the traceanon tool)
  * [libwandder](https://github.com/wanduow/libwandder) (required for ETSI LI decoding)
  * dpdk-dev and libnuma-dev (required to have DPDK support)
- 
+ * [libbpf](https://github.com/libbpf/libbpf) and libelf-dev (required for XDP support)
+ * [libbpf](https://github.com/libbpf/libbpf), clang and llvm (required to build XDP eBPF program)
+
 ### Compiling and Installing Libtrace
 If you've cloned the libtrace repository on GitHub, you'll need to run `./bootstrap.sh` before attempting to build libtrace.
 
