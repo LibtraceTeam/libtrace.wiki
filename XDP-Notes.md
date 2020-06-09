@@ -1,0 +1,40 @@
+## Notes on Librace XDP Support
+
+This page describes the Libtrace XDP support. 
+
+XDP (eXpress Data Path) is an eBPF based high-performance data path designed as an alternative to DPDK. Libtrace uses XDP to redirect packets directly to userspace applications bypassing the kernel IP stack altogether.  
+
+## XDP requirements
+To build libtrace with XDP support, you will need to have the libbpf and libelf-dev libraries.
+   
+   
+libelf-dev packages are available for Debian / Ubuntu and Centos / RHEL based distros and can be installed with:
+
+    Debian / Ubuntu:
+    sudo apt install libelf-dev    
+
+    Centos / RHEL:
+    sudo yum install elfutils-libelf-devel    
+
+
+Libbpf packages are not currently available to all distros and are best compiled from source with:
+
+    cd /usr/local/src
+    git clone https://github.com/libbpf/libbpf
+    cd libbpf/src
+    make
+    sudo make install
+    sudo echo "/usr/lib64" >> /etc/ld.so.conf.d/lib64.conf
+    sudo ldconfig
+
+Libtrace can now be compiled by following [Building from source](https://github.com/LibtraceTeam/libtrace/wiki/Installing-Libtrace) and passing --with-xdp to the configure command.
+
+
+## Libtrace eBPF program
+Libtrace ships with a precompiled eBPF program which is used by Libtrace to perform RSS hashing and statistics counting. If you wish to build this yourself you are required to install the XDP requirements above along with clang and llvm.
+
+    Debian / Ubuntu:
+    sudo apt install clang llvm
+
+    Centos / RHEL:
+    sudo yum install clang llvm
