@@ -21,6 +21,7 @@
 | nDAG protocol | ndag:\<interface\>,\<multicast group\>,\<port\> | Yes | No | |
 | nDAG protocol via DPDK | dpdkndag:\<PCI address\> | Yes | No | Only available on Linux -- experimental (requires additional setup) |
 | TZSP | tzsplive:\<host\>:\<port\> | Yes | Yes | Added in libtrace 4.0.7 |
+| XDP | xdp:\<interface\> | Yes | Yes | Added in libtrace 4.0.14
 
 Libtrace input and output sources are specified using URIs which describe both the format and location of the trace, interface or device in question.
 To do so, simply append the location of the trace file, interface or device to the URI for the appropriate format as specified in the table above.
@@ -90,3 +91,8 @@ For more information please read over [[the DPDK Notes|DPDK-Notes---Experimental
 #### TZSP streams (tzsplive:)
  * When reading, the host and port refer to the interface and port that you want to listen on for TZSP-encapsulated packets.
  * When writing, the host and port refer to the TZSP listener that you want to transmit the encapsulated packets to.
+
+#### XDP (xdp:)
+ * When reading, Libtrace will try to locate its eBPF program and automatically load it. If it cannot be found the default Libbpf eBPF program will be loaded. Libtrace allows for a user to supply an eBPF program if required, this can be loaded using the URI xdp:ebpf_file:ebpf_program:\<interface\>
+ * When writing, Libtrace only accepts the URI xdp:\<interface\>
+ * Simultaneous reading and writing from the same interface with XDP is not supported.
