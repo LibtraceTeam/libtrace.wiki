@@ -36,7 +36,7 @@ Libtrace can now be compiled by following [Building from source](https://github.
 If configure does not indicate this passing the configure flag --with-xdp should reveal more information on what requirements are missing.
 
 ## Libtrace eBPF program
-Libtrace ships with a precompiled eBPF program which is used by Libtrace to perform RSS hashing and statistics counting. If you wish to build this yourself you are required to install the XDP requirements above along with clang and llvm with:
+Libtrace ships with a precompiled eBPF program which is used by Libtrace to perform RSS hashing and statistics counting. If you wish to build this yourself you are required to install the XDP requirements above along with clang and llvm >= 4.0 with:
 
     Debian / Ubuntu:
     sudo apt install clang llvm
