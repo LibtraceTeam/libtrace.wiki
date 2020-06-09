@@ -4,6 +4,8 @@ This page describes the Libtrace XDP support. **_This format is considered exper
 
 XDP (eXpress Data Path) is an eBPF based high-performance data path designed as an alternative to DPDK. Libtrace uses XDP to redirect packets directly to userspace applications bypassing the kernel IP stack altogether.  
 
+Warning: Running Libtrace with XDP will redirect all traffic on the configured interface to Libtrace. This prevents the kernel IP stack from seeing the packet altogether, be warned not to use the interface used to connect to the server or you will lose connectivity to the server.
+
 ## XDP requirements
 To build libtrace with XDP support, you will need to have the libbpf and libelf-dev libraries.
    
