@@ -47,3 +47,10 @@ Configure will now detect the requirements to build the eBPF program. This can b
     configure: XDP Libtrace BPF program will be compiled: Yes
 
 If configure does not indicate this passing the configure flag --enable-ebpf-build should reveal more information on what requirements are missing.
+
+## Custom eBPF program
+Libtrace supports loading a custom eBPF program instead of the one supplied by Libtrace. A custom eBPF program is loaded by supplying the program file along with the program name within the XDP URI such as:
+
+    xdp:/path/to/ebpf/program:programname:<interface>
+
+Note: Loading a custom eBPF program will inhibit RSS hashing and statistics counting from being performed by eBPF and will be handled by Libtrace itself which may have a performance impact. If a user wants to add custom features to the eBPF program it is recommended to start with the Libtrace supplied eBPF program so these features are still performed from the eBPF program. 
