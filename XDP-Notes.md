@@ -27,14 +27,23 @@ Libbpf packages are not currently available to all distros and are best compiled
     sudo echo "/usr/lib64" >> /etc/ld.so.conf.d/lib64.conf
     sudo ldconfig
 
-Libtrace can now be compiled by following [Building from source](https://github.com/LibtraceTeam/libtrace/wiki/Installing-Libtrace) and passing --with-xdp to the configure command.
+Libtrace can now be compiled by following [Building from source](https://github.com/LibtraceTeam/libtrace/wiki/Installing-Libtrace). XDP compilation support can be confirmed with a configure output which will include:
 
+    configure: Compiled with XDP capture support: Yes
+
+If configure does not indicate this passing the configure flag --with-xdp should reveal more information on what requirements are missing.
 
 ## Libtrace eBPF program
-Libtrace ships with a precompiled eBPF program which is used by Libtrace to perform RSS hashing and statistics counting. If you wish to build this yourself you are required to install the XDP requirements above along with clang and llvm.
+Libtrace ships with a precompiled eBPF program which is used by Libtrace to perform RSS hashing and statistics counting. If you wish to build this yourself you are required to install the XDP requirements above along with clang and llvm with:
 
     Debian / Ubuntu:
     sudo apt install clang llvm
 
     Centos / RHEL:
     sudo yum install clang llvm
+
+Configure will now detect the requirements to build the eBPF program. This can be confirmed by the output of configure which will include:   
+
+    configure: XDP Libtrace BPF program will be compiled: Yes
+
+If configure does not indicate this passing the configure flag --enable-ebpf-build should reveal more information on what requirements are missing.
