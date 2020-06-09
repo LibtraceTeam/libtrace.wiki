@@ -96,3 +96,5 @@ For more information please read over [[the DPDK Notes|DPDK-Notes---Experimental
  * When reading, Libtrace will try to locate its eBPF program and automatically load it. If it cannot be found the default Libbpf eBPF program will be loaded. Libtrace allows for a user to supply an eBPF program if required, this can be loaded using the URI xdp:ebpf_file:ebpf_program:\<interface\>
  * When writing, Libtrace only accepts the URI xdp:\<interface\>
  * Simultaneous reading and writing from the same interface with XDP is not supported.
+
+For more information please read over the [[XDP Notes|XDP-Notes]], which describes the libtrace XDP support in more detail.
