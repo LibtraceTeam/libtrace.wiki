@@ -35,19 +35,23 @@ Libtrace can now be compiled by following [Building from source](https://github.
 
 If configure does not indicate this passing the configure flag --with-xdp should reveal more information on what requirements are missing.
 
-Note: Kernel versions < 5.4 may complain about missing XDP headers. If this happens include the UAPI headers from libbpf in the libtrace configure command like:
+Note: Kernel versions < 5.4 may complain about missing XDP headers and/or undeclared libbpf definitions. If this happens include the headers from libbpf in the libtrace configure command like:
 
-    ./configure CFLAGS="-I/usr/local/src/libbpf/include/uapi"
+    ./configure CFLAGS="-I/usr/local/src/libbpf/include/uapi -I/usr/local/src/libbpf/include"
 
 
 ## Libtrace eBPF program
-Libtrace ships with a precompiled eBPF program which is used by Libtrace to perform RSS hashing and statistics counting. If you wish to build this yourself you are required to install the XDP requirements above along with clang, llvm >= 4.0 and gcc-multilib with:
+Libtrace ships with a precompiled eBPF program which is used by Libtrace to perform RSS hashing and statistics counting. If you wish to build this yourself you are required to install the XDP requirements above along with clang >= 3.4.0, llvm >= 3.7.1 and gcc-multilib with:
 
     Debian / Ubuntu:
     sudo apt install clang llvm gcc-multilib
 
     Centos / RHEL:
     sudo yum install clang llvm
+
+Note: LLVM's tool 'llc' must support target 'bpf', list version and supported targets with command:
+
+    llc --version
 
 Configure will now detect the requirements to build the eBPF program. This can be confirmed by the output of configure which will include:   
 
