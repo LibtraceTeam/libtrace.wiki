@@ -37,7 +37,7 @@ If configure does not indicate this passing the configure flag --with-xdp should
 
 Note: Kernel versions < 5.4 may complain about missing XDP headers and/or undeclared libbpf definitions. If this happens include the headers from libbpf in the libtrace configure command like:
 
-    ./configure CFLAGS="-I/usr/local/src/libbpf/include/uapi -I/usr/local/src/libbpf/include"
+    ./configure CFLAGS="-I/usr/local/src/libbpf/include/uapi"
 
 
 ## Libtrace eBPF program
