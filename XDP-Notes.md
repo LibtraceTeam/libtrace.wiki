@@ -41,10 +41,10 @@ Note: Kernel versions < 5.4 may complain about missing XDP headers. If this happ
 
 
 ## Libtrace eBPF program
-Libtrace ships with a precompiled eBPF program which is used by Libtrace to perform RSS hashing and statistics counting. If you wish to build this yourself you are required to install the XDP requirements above along with clang and llvm >= 4.0 with:
+Libtrace ships with a precompiled eBPF program which is used by Libtrace to perform RSS hashing and statistics counting. If you wish to build this yourself you are required to install the XDP requirements above along with clang, llvm >= 4.0 and gcc-multilib with:
 
     Debian / Ubuntu:
-    sudo apt install clang llvm
+    sudo apt install clang llvm gcc-multilib
 
     Centos / RHEL:
     sudo yum install clang llvm
@@ -54,6 +54,11 @@ Configure will now detect the requirements to build the eBPF program. This can b
     configure: XDP Libtrace BPF program will be compiled: Yes
 
 If configure does not indicate this passing the configure flag --enable-ebpf-build should reveal more information on what requirements are missing.
+
+Note: Kernel versions < 5.4 may complain about undeclared identifiers. If this happens include the UAPI headers from libbpf in the libtrace configure command like:
+
+    ./configure CFLAGS="-I/usr/local/src/libbpf/include/uapi"
+
 
 ## Custom eBPF program
 Libtrace supports loading a custom eBPF program instead of the one supplied by Libtrace. A custom eBPF program is loaded by supplying the program file along with the program name within the XDP URI such as:
