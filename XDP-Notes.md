@@ -7,7 +7,7 @@ XDP (eXpress Data Path) is an eBPF based high-performance data path designed as 
 Warning: Running Libtrace with XDP will redirect all traffic on the configured interface to Libtrace. This prevents the kernel IP stack from seeing the packet altogether, be warned not to use the interface used to connect to the server or you will lose connectivity to the server.
 
 ## XDP requirements
-To build libtrace with XDP support, you will need to have the libbpf and libelf-dev libraries with a kernel version > 4.18.
+To build libtrace with XDP support, you will need to have the libbpf-dev and libelf-dev libraries with a kernel version > 4.18.
    
    
 libelf-dev packages are available for Debian / Ubuntu and Centos / RHEL based distros and can be installed with:
@@ -19,7 +19,7 @@ libelf-dev packages are available for Debian / Ubuntu and Centos / RHEL based di
     sudo yum install elfutils-libelf-devel    
 
 
-Libbpf packages are not currently available to all distros and are best compiled from source with:
+Libbpf >= 0.0.6 packages are not currently available to all distros and are best compiled from source with:
 
     cd /usr/local/src
     git clone https://github.com/libbpf/libbpf
