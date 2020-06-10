@@ -1,4 +1,4 @@
-## Notes on Librace XDP Support
+## Notes on Libtrace XDP Support
 
 This page describes the Libtrace XDP support. **_This format is considered experimental._**
 
