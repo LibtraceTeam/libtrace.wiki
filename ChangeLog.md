@@ -1,3 +1,17 @@
+## libtrace 4.0.14 (soon)
+### New features
+ * Added read and write support for interfaces using AF_XDP (`xdp:`). You can use the built-in eBPF program or provide your own.
+ * Added basic API for parsing RADIUS messages: `trace_get_radius()`, `trace_get_radius_avp()` and `trace_get_radius_username()`.
+ * `tracediff` can now write the differing packets to libtrace outputs (one output per input trace), instead of just using libpacketdump to print them on the terminal.
+
+### Bug fixes
+ * Fixed bug in `traceends` that was causing invalid byte counts to be reported.
+ * Fixed DPDK build issues on Fedora, Centos and FreeBSD systems.
+
+### Improvements
+ * `tracediff` can now use a window to "look ahead" for possible packet matches, rather than directly comparing packets in the same position in their respective input traces.
+ * Added option to `tracereplay` to control the transmit batch size for replayed packets.
+
 ## libtrace 4.0.13 (2020-05-26)
 ### New features
  * Added support for DPDK vdevs as a libtrace input and output format.
