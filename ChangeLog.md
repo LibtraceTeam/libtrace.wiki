@@ -7,6 +7,7 @@
 ### Bug fixes
  * Fixed bug in `traceends` that was causing invalid byte counts to be reported.
  * Fixed DPDK build issues on Fedora, Centos and FreeBSD systems.
+ * Fixed bug where multi-threaded programs that receive no packets on one or more threads for a long period of time would silently exit.
 
 ### Improvements
  * `tracediff` can now use a window to "look ahead" for possible packet matches, rather than directly comparing packets in the same position in their respective input traces.
