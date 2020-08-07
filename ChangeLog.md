@@ -1,4 +1,4 @@
-## libtrace 4.0.14 (soon)
+## libtrace 4.0.14 (2020-08-07)
 ### New features
  * Added read and write support for interfaces using AF_XDP (`xdp:`). You can use the built-in eBPF program or provide your own.
  * Added basic API for parsing RADIUS messages: `trace_get_radius()`, `trace_get_radius_avp()` and `trace_get_radius_username()`.
