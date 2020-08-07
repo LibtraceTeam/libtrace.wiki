@@ -7,11 +7,11 @@
  `-m maxdiff`
    Stop processing after displaying `maxdiff` different packets   
  `-w windowsize`
-   Look ahead by `windowsize` packets when searching for a possible match    
+   Look ahead by `windowsize` packets when searching for a possible match _Added in libtrace 4.0.14_    
  `-a uri`
-   Write packets that are in `firstURI` but not in `secondURI` to the output trace at `uri`    
+   Write packets that are in `firstURI` but not in `secondURI` to the output trace at `uri` _Added in libtrace 4.0.14_   
  `-b uri`
-   Write packets that are in `secondURI` but not in `firstURI` to the output trace at `uri`
+   Write packets that are in `secondURI` but not in `firstURI` to the output trace at `uri` _Added in libtrace 4.0.14_
 
 ### Applications
 Report the first 10 differences between an original ERF trace and the converted PCAP version:
