@@ -1,74 +1,35 @@
 ## Installing via binary package
 
+Our binary packages for libtrace are hosted at https://cloudsmith.io/~wand/repos/libtrace/packages/
+
 ### Debian / Ubuntu
-Run the following commands:
+Run the following command to install libtrace via https://cloudsmith.io:
 
-    sudo apt-get install apt-transport-https curl
-    echo "deb https://dl.bintray.com/wand/general $(lsb_release -sc) main" | sudo tee -a /etc/apt/sources.list.d/wand.list
-    echo "deb https://dl.bintray.com/wand/libtrace $(lsb_release -sc) main" | sudo tee -a /etc/apt/sources.list.d/wand.list
-    curl --silent "https://bintray.com/user/downloadSubjectPublicKey?username=wand" | sudo apt-key add -
-    sudo apt-get update
-
-    sudo apt-get install libtrace4-dev libtrace4-tools
+    sudo apt-get install curl apt-transport-https gnupg
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.deb.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.deb.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.deb.sh' | sudo -E bash
+    sudo apt-get install libtrace4 libtrace4-dev libtrace4-tools
 
 ### Centos / RHEL
 
-Run the following commands:
+Run the following commands to install libtrace via https://cloudsmith.io:
 
-    cat << EOF > /etc/yum.repos.d/bintray-wand-general-rpm.repo
-    #bintray-wand-general-rpm - packages by wand from Bintray
-    [bintray-wand-general-rpm]
-    name=bintray-wand-general-rpm
-    baseurl=https://dl.bintray.com/wand/general-rpm/centos/\$releasever/\$basearch/
-    gpgkey=https://bintray.com/user/downloadSubjectPublicKey?username=wand
-    gpgcheck=0
-    repo_gpgcheck=1
-    enabled=1
-    EOF
-
-    cat << EOF > /etc/yum.repos.d/bintray-wand-libtrace-rpm.repo
-    #bintray-wand-libtrace-rpm - packages by wand from Bintray
-    [bintray-wand-libtrace-rpm]
-    name=bintray-wand-libtrace-rpm
-    baseurl=https://dl.bintray.com/wand/libtrace-rpm/centos/\$releasever/\$basearch/
-    gpgkey=https://bintray.com/user/downloadSubjectPublicKey?username=wand
-    gpgcheck=0
-    repo_gpgcheck=1
-    enabled=1
-    EOF
-
-    sudo yum install libtrace4-devel
-    sudo yum install libtrace4-tools
+    sudo yum -y install curl
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.rpm.sh' | sudo -E bash
+    sudo yum install libtrace4 libtrace4-devel libtrace4-tools
 
 ### Fedora
 
+Run the following commands to install libtrace via https://cloudsmith.io:
 
-Run the following commands:
-
-    cat << EOF > /etc/yum.repos.d/bintray-wand-general-rpm.repo
-    #bintray-wand-general-rpm - packages by wand from Bintray
-    [bintray-wand-general-rpm]
-    name=bintray-wand-general-rpm
-    baseurl=https://dl.bintray.com/wand/general-rpm/fedora/\$releasever/\$basearch/
-    gpgkey=https://bintray.com/user/downloadSubjectPublicKey?username=wand
-    gpgcheck=0
-    repo_gpgcheck=1
-    enabled=1
-    EOF
-
-    cat << EOF > /etc/yum.repos.d/bintray-wand-libtrace-rpm.repo
-    #bintray-wand-libtrace-rpm - packages by wand from Bintray
-    [bintray-wand-libtrace-rpm]
-    name=bintray-wand-libtrace-rpm
-    baseurl=https://dl.bintray.com/wand/libtrace-rpm/fedora/\$releasever/\$basearch/
-    gpgkey=https://bintray.com/user/downloadSubjectPublicKey?username=wand
-    gpgcheck=0
-    repo_gpgcheck=1
-    enabled=1
-    EOF
-
-    sudo dnf install libtrace4-devel
-    sudo dnf install libtrace4-tools
+    sudo dnf -y install curl
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.rpm.sh' | sudo -E bash
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.rpm.sh' | sudo -E bash
+    sudo dnf install libtrace4 libtrace4-devel libtrace4-tools
 
 ## Building from source
 
