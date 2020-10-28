@@ -1,3 +1,8 @@
+## libtrace 4.0.15 (2020-10-29)
+### Bug fixes
+ * Fixed bug where reading a pcapng trace file would result in an endless stream of "NULL meta pointer" error messages.
+ * Fixed bug where libpacketdump would truncate packets that had been captured using the Linux SLL format, such as the `any` interface.
+
 ## libtrace 4.0.14 (2020-08-07)
 ### New features
  * Added read and write support for interfaces using AF_XDP (`xdp:`). You can use the built-in eBPF program or provide your own.
