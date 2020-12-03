@@ -4,3 +4,4 @@ These pages mostly contain information that is helpful to developers who are mod
 * [[Coding Conventions | Coding-Conventions]]
 * [[Format Module API | Format-Module-API]]
 * [[Libtrace Structure | Libtrace-Structure]]
+* [[User-Space-Tracepoints (USDT) | User-Space-Tracepoints-(USDT)]]
