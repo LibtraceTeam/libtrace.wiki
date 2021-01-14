@@ -1,24 +1,162 @@
-# Notes on Libtrace Data Plane Development Kit (DPDK) Support - Experimental
+# Libtrace Data Plane Development Kit (DPDK) Support
 
-**_This format is considered experimental and has limitations that should be understood before using, be prepared for things to break_**
 
 ## For the latest DPDK support we recommend building from [develop](https://github.com/wanduow/libtrace/tree/develop/)
 
 #### Latest stable libtrace release
 
-> Libtrace release: 4.0.13
+> Libtrace release: 4.0.16
 
-> Supported DPDK versions: 16.11, 17.11, 18.11, 19.11 [DPDK stable/LTS releases]
+> Supported DPDK versions: 16.11, 17.11, 18.11, 19.11, 20.11 [DPDK stable/LTS releases]
 
 > Unsupported but might work: Non-LTS releases (i.e. non XX.11 releases), 2.x series
 
 
-The Data Plane Development Kit format allows packets to be captured in a truly zero-copy manner and provides direct access to every packet with almost zero overhead. This means more CPU is left for your application to process the packet. Libtrace's DPDK capture format works in a very similar way to the DAG capture format.
-The format supports most Intel NIC's see the DPDK release notes pdf.
+The Data Plane Development Kit format allows packets to be captured in a truly zero-copy manner and provides direct access to every packet with almost zero overhead. This means more CPU is left for your application to process the packet. Libtrace's DPDK capture format works in a very similar way to the DAG capture format. DPDK supports many network cards a list can be found [here](https://core.dpdk.org/supported/nics/).
 
 Documentation and source code for the DPDK can be downloaded from [https://www.dpdk.org](https://www.dpdk.org).
 
 DPDK development is occurring rapidly and the DPDK library API is very unstable. We are always happy to accept pull requests to fill in any gaps.
+
+## Building Libtrace against your system's DPDK (Recommended)
+Most Linux distributions now ship DPDK through their package manager.
+This is the easiest way to get started with Libtrace and DPDK.
+
+Install libtrace from your package manager, e.g. on Debian/Ubuntu:
+```
+apt install dpdk-dev
+```
+
+Build libtrace as per usual, but ensure to run ```./configure``` with
+the ```--with-dpdk``` option.
+```
+./configure --with-dpdk
+make
+sudo make install
+```
+
+_Note: We have found DPDK packaged in many different ways and often new_
+_releases will break Libtrace's automatic detection of the system library._
+_Ensure you are building the latest development version of libtrace if_
+_you are having any problems._
+
+## Building libtrace against DPDK source
+
+There are two different ways to build DPDK depending on the version
+1. The old way: [make](https://www.gnu.org/software/make/), support was removed starting with DPDK 20.11
+2. The new way: [meson](https://mesonbuild.com/), support was added in 18.02
+
+We recommend building via make if possible (DPDK 20.08 and older) with make, and only switching to meson when building DPDK 20.11 or newer.
+
+### Building DPDK (20.08 and older) from source using ```make```
+
+
+1. Download a release from [https://core.dpdk.org/download/](https://core.dpdk.org/download/)
+
+ ```
+wget https://fast.dpdk.org/rel/dpdk-19.11.6.tar.gz
+tar -xf dpdk-19.11.6.tar.gz
+cd dpdk-stable-19.11.6/
+ ```
+
+2. Make the DPDK library with the ```CONFIG_RTE_BUILD_COMBINE_LIBS=y``` and ```EXTRA_CFLAGS="-fPIC"``` options. This should create the static library x86_64-native-linuxapp-gcc/libs/libintel_dpdk.a required by libtrace.
+ * For DPDK to build your CPU requires SSE3 support, if this is not detected correctly you can try using EXTRA_CFLAGS="-fPIC -march=core2" to force it.
+ * Prior to DPDK 1.7 x86_64-**native**-linuxapp-gcc was named x86_64-**default**-linuxapp-gcc. And recent versions (19.11ish) have started a rename from x86_64-native-**linuxapp**-gcc to x86_64-native-**linux**-gcc
+ * Use ```CONFIG_RTE_BUILD_SHARED_LIB=y``` to build a shared library
+ * ```CONFIG_RTE_LIBRTE_PMD_PCAP=y``` enables support for virtual pcap interfaces and is recommended for testing
+  ```
+make install T=x86_64-native-linuxapp-gcc CONFIG_RTE_BUILD_COMBINE_LIBS=y EXTRA_CFLAGS="-fPIC" CONFIG_RTE_LIBRTE_PMD_PCAP=y -j 4
+ ```
+
+3. Export ```RTE_SDK``` and ```RTE_TARGET```, these are used by the libtrace configure script (if updated re-run ```./configure```)
+
+ ```
+export RTE_SDK=`pwd`
+export RTE_TARGET=x86_64-native-linuxapp-gcc
+ ```
+### Building DPDK (20.11 and newer) from source using ```meson```
+
+1. Install meson and pkg-config from your package manager
+```
+apt install meson pkg-config
+```
+2. Download a release from [https://core.dpdk.org/download/](https://core.dpdk.org/download/)
+```
+wget https://fast.dpdk.org/rel/dpdk-20.11.tar.gz
+tar -xf dpdk-20.11.tar.gz
+cd dpdk-20.11/
+```
+3. Configure where meson will install DPDK to and a directory to use for build artifacts
+```
+meson --prefix="$(pwd)/install" build
+```
+```--prefix``` is the install location and ```build``` is the name of the directory meson will use for its build artifacts.
+
+_Note: you need to use ```--prefix``` rather than the ```DESTDIR``` method of setting the install path._
+
+4. Make our install directory and build using meson
+```
+mkdir install
+cd build/
+meson install
+```
+5. Export RTE_SDK to point to the install path, RTE_TARGET is not needed
+```
+cd ..
+export RTE_SDK=$(pwd)
+```
+Libtrace will search for the pkg-config directory based on RTE_SDK; looking at the following locations ```$(RTE_SDK)/install/lib/```, ```$(RTE_SDK)/lib/```, and ```$(RTE_SDK)/```.
+
+#### Compiling Libtrace with against a local copy of DPDK
+
+1. Configure and build libtrace - RTE_SDK and RTE_TARGET must be set in the environment for DPDK to be detected
+
+ ```
+cd ..
+wget https://research.wand.net.nz/software/libtrace/libtrace-latest.tar.bz2
+tar xf libtrace-latest.tar.bz2
+cd libtrace*
+./configure --with-dpdk=yes
+make
+sudo make install
+ ```
+## Running Libtrace with DPDK
+_Note: It is strongly recommended that you test DPDK with its included samples and verify they are functioning correctly before attempting to use libtrace with DPDK._
+
+1. If you are not already familar with DPDK, read the DPDK Getting Started Guide and make sure the DPDK prerequisites are met such as hugepages. Use the DPDK sample applications to verify DPDK is working correctly.
+
+2. Load a suitable DPDK driver/kernel module ([docs](https://doc.dpdk.org/guides/linux_gsg/linux_drivers.html))
+ ```
+sudo modprobe uio_pci_generic
+ ```
+or
+ ```
+sudo modprobe vfio-pci
+ ```
+or
+ ```
+cd $RTE_SDK/$RTE_TARGET/kmod
+sudo modprobe uio
+sudo insmod ./igb_uio.ko
+ ```
+
+3. Use the dpdk_nic_bind.py tool (found in DPDK/usertools/ or DPDK/tools/) to bind the port to the appropriate driver. _(This tool changes name a lot, so it might be called something else.)_
+
+ ```
+cd $RTE_SDK/usertools/
+sudo ./dpdk-devbind.py -b <driver name> <nic pci address>
+sudo ./dpdk-devbind.py --status
+ ```
+
+4. Test DPDK using a libtrace tool, here the PCI address can be found with the ```dpdk_nic_bind.py``` tool or ```lspci```
+
+ ```
+sudo tracesummary dpdk:0000:01:00.0
+ ```
+You can also attach dpdk to a virtual device, for example using the pcap driver
+ ```
+sudo tracesummary dpdkvdev:net_pcap0,iface=veth0
+ ```
 
 ## System Requirements 
 * Gettimeofday() and/or clock_gettime() must be implemented as virtual system calls for your Linux kernel, these are called for every packet received so the advantage of using DPDK will be lost if a system call still has to be made.
@@ -34,106 +172,13 @@ format using the dpdk:\<PCI\>-\<core\> notation. E.g. dpdk:0000:42:0.1-2 to use 
   1. Packets will be dropped when queues fill up, this applies to all formats
   2. The timestamping of DPDK packets occurs when trace_read_packet() is called (using gettimeofday()) so the longer packet processing takes the less accurate the timestamps are unless hardware timestamping is used.
 * When using the DPDK format the system should remain on at all times, don't put it to sleep or into hibernation.
-* Libtrace is currently limited to starting only one DPDK format trace per application. This means only a single interface can be reading or writing (but not both) using the DPDK format at a given time. This does not stop other libtrace formats being used. Separate instances of libtrace applications can use the DPDK format independently. Each Libtrace program will try to allocate 512MB of huge pages so make sure you have enough huge pages. Also note there is no protection to stop two formats using the same port, in this case, the behaviour is undefined; if not a crash you'll probably only receive packets on the most recently launched instance.
-
-
-# Building Libtrace against the system's DPDK (Recommended)
-Most Linux distributions now ship DPDK through their package manager.
-This is the easiest way to get starting with Libtrace and DPDK.
-
-Install libtrace from your package manager, e.g. on Debian/Ubuntu:
-```
-apt install dpdk-dev
-```
-
-Build libtrace as per usual, but ensure to ./configure with
-the --with-dpdk option.
-```
-./configure --with-dpdk
-make
-sudo make install
-```
-
-_Note: We have found DPDK packaged in many different ways and often new_
-_releases will break Libtrace's automatic detection of the system library._
-_Ensure you are building the latest development version of libtrace if_
-_you are having any problems._
-
-# Building libtrace against DPDK source
-_It is strongly recommended that you build and test DPDK with its included samples and verify they are functioning correctly before attempting to use build libtrace with DPDK._
-
-1. Read the DPDK Getting Started Guide and make sure the prerequisites are met such as hugepages.
-2. Download a release from [https://core.dpdk.org/download/](https://core.dpdk.org/download/)
-
- ```
-wget https://fast.dpdk.org/rel/dpdk-19.11.2.tar.gz
- ```
-3. Extract the archive:
-
- ```
-tar -xf dpdk-19.11.2.tar.gz
-cd dpdk-stable-19.11.2/
- ```
-
-4. Make the DPDK library with the CONFIG_RTE_BUILD_COMBINE_LIBS=y and EXTRA_CFLAGS="-fPIC" added. This should create the static library x86_64-native-linuxapp-gcc/libs/libintel_dpdk.a required by libtrace.
- * For DPDK to build your CPU requires SSE3 support, if this is not detected correctly you can try using EXTRA_CFLAGS="-fPIC -march=core2" to force it.
- * Prior to DPDK 1.7 x86_64-**native**-linuxapp-gcc was named x86_64-**default**-linuxapp-gcc. And recent versions (19.11ish) have started a rename from x86_64-native-**linuxapp**-gcc to x86_64-native-**linux**-gcc
- * Use CONFIG_RTE_BUILD_SHARED_LIB=y to build a shared library
- * CONFIG_RTE_LIBRTE_PMD_PCAP=y enables support for virtual pcap interfaces and is recommended for testing
-  ```
-make install T=x86_64-native-linuxapp-gcc CONFIG_RTE_BUILD_COMBINE_LIBS=y EXTRA_CFLAGS="-fPIC" CONFIG_RTE_LIBRTE_PMD_PCAP=y -j 4
- ```
-
-5. Export RTE_SDK and RTE_TARGET, these are used by the libtrace configure script (if updated re-run configure)
-
- ```
-export RTE_SDK=`pwd`
-export RTE_TARGET=x86_64-native-linuxapp-gcc
- ```
-6. Configure and build - RTE_SDK and RTE_TARGET must be set in the environment for DPDK to be detected
-
- ```
-cd ..
-wget https://research.wand.net.nz/software/libtrace/libtrace-latest.tar.bz2
-cd libtrace*
-./configure --with-dpdk=yes
-make
-sudo make install
- ```
-
-7. Load a suitable DPDK driver/kernel module ([docs](https://doc.dpdk.org/guides/linux_gsg/linux_drivers.html))
- ```
-sudo modprobe uio_pci_generic
- ```
-or
- ```
-sudo modprobe vfio-pci
- ```
-or
- ```
-cd $RTE_SDK/$RTE_TARGET/kmod
-sudo modprobe uio
-sudo insmod ./igb_uio.ko
- ```
-
-8. Use the dpdk_nic_bind.py tool (found in DPDK/usertools/ or DPDK/tools/) to bind the port to the appropriate driver. _This tool changes name a lot, so it might be called something else._
-
- ```
-cd $RTE_SDK/usertools/
-sudo ./dpdk-devbind.py -b <driver name> <nic pci address>
-sudo ./dpdk-devbind.py --status
- ```
-
-9. Test a libtrace tool here the pci address can be found with the dpdk_nic_bind.py tool
-
- ```
-sudo tracesummary dpdk:0000:01:00.0
- ```
+* Each Libtrace interface will try to allocate 512MB of huge pages so make sure you have enough huge pages.
+* Starting with libtrace 4.16, a single application can open multiple DPDK interfaces. A single interface is still limited to being opened either for writing or sending, both not both at the same time. Prior to libtrace 4.16 applications could only open one DPDK interface.
 
 ## Known issues
 
 ### Packet counters
-DPDK drivers are known to count dropped and errored packets in different ways; sometimes dropped packets are counted as errored other times they are separated. This is down the individual driver, so there is no good way to solve this issue. If you are relying on these counters double check they are correct for your hardware.
+DPDK drivers are known to count dropped and errored packets in different ways; sometimes dropped packets are counted as errored other times they are separated. This is down the the individual driver, so there is no good way to solve this issue. If you are relying on these counters double check they are correct for your hardware.
 
 Many of these inconsistencies were fixed in DPDK 16.04, however, we have not tested all drivers.
 
