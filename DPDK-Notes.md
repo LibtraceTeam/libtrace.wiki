@@ -71,7 +71,7 @@ make install T=x86_64-native-linuxapp-gcc CONFIG_RTE_BUILD_COMBINE_LIBS=y EXTRA_
 3. Export ```RTE_SDK``` and ```RTE_TARGET```, these are used by the libtrace configure script (if updated re-run ```./configure```)
 
  ```
-export RTE_SDK=`pwd`
+export RTE_SDK=$(pwd)
 export RTE_TARGET=x86_64-native-linuxapp-gcc
  ```
 ### Building DPDK (20.11 and newer) from source using ```meson```
