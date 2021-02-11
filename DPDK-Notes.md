@@ -5,10 +5,8 @@
 
 #### Latest stable libtrace release
 
-> Libtrace release: 4.0.16
-
-> Supported DPDK versions: 16.11, 17.11, 18.11, 19.11, 20.11 [DPDK stable/LTS releases]
-
+> Libtrace release: 4.0.16  
+> Supported DPDK versions: 16.11, 17.11, 18.11, 19.11, 20.11 [DPDK stable/LTS releases]  
 > Unsupported but might work: Non-LTS releases (i.e. non XX.11 releases), 2.x series
 
 
@@ -35,10 +33,10 @@ make
 sudo make install
 ```
 
-_Note: We have found DPDK packaged in many different ways and often new_
-_releases will break Libtrace's automatic detection of the system library._
-_Ensure you are building the latest development version of libtrace if_
-_you are having any problems._
+> Note: We have found DPDK packaged in many different ways and often new
+releases will break Libtrace's automatic detection of the system library.
+Ensure you are building the latest development version of libtrace if
+you are having any problems.
 
 ## Building libtrace against DPDK source
 
@@ -58,17 +56,38 @@ wget https://fast.dpdk.org/rel/dpdk-19.11.6.tar.gz
 tar -xf dpdk-19.11.6.tar.gz
 cd dpdk-stable-19.11.6/
  ```
-
-2. Make the DPDK library with the ```CONFIG_RTE_BUILD_COMBINE_LIBS=y``` and ```EXTRA_CFLAGS="-fPIC"``` options. This should create the static library x86_64-native-linuxapp-gcc/libs/libintel_dpdk.a required by libtrace.
- * For DPDK to build your CPU requires SSE3 support, if this is not detected correctly you can try using EXTRA_CFLAGS="-fPIC -march=core2" to force it.
+2. Create the default configuration file (x86_64-native-linuxapp-gcc/.config) for DPDK 
  * Prior to DPDK 1.7 x86_64-**native**-linuxapp-gcc was named x86_64-**default**-linuxapp-gcc. And recent versions (19.11ish) have started a rename from x86_64-native-**linuxapp**-gcc to x86_64-native-**linux**-gcc
+```
+make config T=x86_64-native-linuxapp-gcc O=x86_64-native-linuxapp-gcc
+```
+> Note: it is important to create and modify the .config file rather than passing the options directly to
+  `make install` as this will not save the options in the .config file
+
+3. Set the required CONFIG_RTE_BUILD_COMBINE_LIBS=y configuration option in the .config file
  * Use ```CONFIG_RTE_BUILD_SHARED_LIB=y``` to build a shared library
- * ```CONFIG_RTE_LIBRTE_PMD_PCAP=y``` enables support for virtual pcap interfaces and is recommended for testing
-  ```
+ * ```CONFIG_RTE_LIBRTE_PMD_PCAP=y``` enables support for virtual pcap interfaces and is recommended for testing 
+```
+echo "CONFIG_RTE_BUILD_COMBINE_LIBS=y" >> ./x86_64-native-linuxapp-gcc/.config
+echo "CONFIG_RTE_LIBRTE_PMD_PCAP=y" >> ./x86_64-native-linuxapp-gcc/.config
+```
+To improve build compatibility with an unsupported kernel you might find disabling these modules useful
+```
+echo "CONFIG_RTE_LIBRTE_KNI=n" >> ./x86_64-native-linuxapp-gcc/.config
+echo "CONFIG_RTE_KNI_KMOD=n" >> ./x86_64-native-linuxapp-gcc/.config
+echo "CONFIG_RTE_EAL_IGB_UIO=n" >> ./x86_64-native-linuxapp-gcc/.config
+```
+> If you are using a device which is not enabled by default configure it here
+>```
+>echo "CONFIG_RTE_LIBRTE_MLX5_PMD=y" >> ./x86_64-native-linuxapp-gcc/.config
+>```
+4. Make the DPDK library with the ```EXTRA_CFLAGS="-fPIC"``` options. This should create the static library in ./x86_64-native-linuxapp-gcc/libs/libintel_dpdk.a required by libtrace.
+ * For DPDK to build your CPU requires SSE3 support, if this is not detected correctly you can try using EXTRA_CFLAGS="-fPIC -march=core2" to force it.
+```
 make install T=x86_64-native-linuxapp-gcc CONFIG_RTE_BUILD_COMBINE_LIBS=y EXTRA_CFLAGS="-fPIC" CONFIG_RTE_LIBRTE_PMD_PCAP=y -j 4
  ```
 
-3. Export ```RTE_SDK``` and ```RTE_TARGET```, these are used by the libtrace configure script (if updated re-run ```./configure```)
+5. Export ```RTE_SDK``` and ```RTE_TARGET```, these are used by the libtrace configure script (if updated re-run ```./configure```)
 
  ```
 export RTE_SDK=$(pwd)
@@ -92,7 +111,7 @@ meson --prefix="$(pwd)/install" build
 ```
 ```--prefix``` is the install location and ```build``` is the name of the directory meson will use for its build artifacts.
 
-_Note: you need to use ```--prefix``` rather than the ```DESTDIR``` method of setting the install path._
+> Note: you need to use ```--prefix``` rather than the ```DESTDIR``` method of setting the install path.
 
 4. Make our install directory and build using meson
 ```
@@ -120,8 +139,16 @@ cd libtrace*
 make
 sudo make install
  ```
+> If compiling fails due to an undefined symbol you can resolve this by the libraries via DPDKLIBS to make.
+> This situation may if you enable a driver which libtrace does not know the dependencies for.
+> For example, consider you have the ISAL driver enabled and need to link the isal library
+> instead of ```make``` run:  
+> ``` make DPDKLIBS="-Wl,-lisal"```  
+> Note: you will need to prefix with -Wl, so that the library is added in the correct order.
+
+
 ## Running Libtrace with DPDK
-_Note: It is strongly recommended that you test DPDK with its included samples and verify they are functioning correctly before attempting to use libtrace with DPDK._
+> Note: It is strongly recommended that you test DPDK with its included samples and verify they are functioning correctly before attempting to use libtrace with DPDK.
 
 1. If you are not already familar with DPDK, read the DPDK Getting Started Guide and make sure the DPDK prerequisites are met such as hugepages. Use the DPDK sample applications to verify DPDK is working correctly.
 
