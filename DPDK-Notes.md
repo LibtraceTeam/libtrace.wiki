@@ -84,7 +84,7 @@ echo "CONFIG_RTE_EAL_IGB_UIO=n" >> ./x86_64-native-linuxapp-gcc/.config
 4. Make the DPDK library with the ```EXTRA_CFLAGS="-fPIC"``` options. This should create the static library in ./x86_64-native-linuxapp-gcc/libs/libintel_dpdk.a required by libtrace.
  * For DPDK to build your CPU requires SSE3 support, if this is not detected correctly you can try using EXTRA_CFLAGS="-fPIC -march=core2" to force it.
 ```
-make install T=x86_64-native-linuxapp-gcc CONFIG_RTE_BUILD_COMBINE_LIBS=y EXTRA_CFLAGS="-fPIC" CONFIG_RTE_LIBRTE_PMD_PCAP=y -j 4
+make install T=x86_64-native-linuxapp-gcc EXTRA_CFLAGS="-fPIC" -j 4
  ```
 
 5. Export ```RTE_SDK``` and ```RTE_TARGET```, these are used by the libtrace configure script (if updated re-run ```./configure```)
