@@ -3,7 +3,7 @@
 * [[Libtrace Tutorial | Tutorial]]
 * [[Supported Trace Formats | Supported-Trace-Formats]]
   + [[Notes on Libtrace DAG Support | DAG-Notes]]
-  + [[Notes on Libtrace DPDK Support | DPDK-Notes---Experimental]]
+  + [[Notes on Libtrace DPDK Support | DPDK-Notes]]
   + [[Notes on Libtrace XDP Support | XDP-Notes]]
 * [[Supported Headers | Supported-Headers]]
 * [[Converting Trace Sets | Converting-Traces]]
