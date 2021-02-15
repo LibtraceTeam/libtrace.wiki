@@ -62,10 +62,11 @@ URIs that include a filename usually accept '-' to represent stdin, e.g. `erf:-`
 #### Data Plane Development Kit (dpdk:)
  * Requires DPDK to be installed and kernel modules to be loaded
  * Better performance than int: and ring: under the correct conditions.
- * Binds to a single CPU core and polls on a buffer, this means waiting for a packet uses 100% CPU on that bound core.
+ * Each per-packet thread is bound to a CPU core and will poll waiting for packets to arrive. This means 100% CPU on these cores.
  * You can only use a single instance of the dpdk: format at a given time - that is you can listen to a single interface or write to a single interface but not both.
+   - As of libtrace 4.0.16 you can open multiple DPDK interfaces within the same application, however, you still cannot open the same interface for both reading and writing.
 
-For more information please read over [[the DPDK Notes|DPDK-Notes---Experimental]], which describes the libtrace DPDK support in more detail.
+For more information please read over [[the DPDK Notes|DPDK-Notes]], which describes the libtrace DPDK support in more detail.
 
 #### Data Plane Development Kit virtual devices (dpdkvdev:)
  * Allows use of DPDK on a virtual interface, e.g. for experimenting with DPDK without actual DPDK-compatible hardware (or having to assign interfaces to DPDK).
