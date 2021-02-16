@@ -5,6 +5,7 @@
   + [[Notes on Libtrace DAG Support | DAG-Notes]]
   + [[Notes on Libtrace DPDK Support | DPDK-Notes]]
   + [[Notes on Libtrace XDP Support | XDP-Notes]]
+  + [[Passing Options to Trace Formats | Passing-Options-to-Trace-Formats]]
 * [[Supported Headers | Supported-Headers]]
 * [[Converting Trace Sets | Converting-Traces]]
 * [[Useful Filter Expressions | Filter-Expressions]]
