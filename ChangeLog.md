@@ -1,4 +1,4 @@
-## libtrace 4.0.17 (soon)
+## libtrace 4.0.17 (2021-07-20)
 ### New features
  * Added support for PF_RING zero-copy -- this is now the official libtrace `pfring:` format, and the original non-zero-copy version is now available via `pfringold:`.
 
