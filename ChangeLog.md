@@ -1,3 +1,13 @@
+## libtrace 4.0.18 (2022-02-08)
+### Bug fixes
+ * Fixed issue that was preventing packets received via `etsilive:` from being converted to the pcap format.
+ * Renamed internal method `pfring_get_link_type()` that was preventing compilation against recent pfring releases.
+ * Fixed numerous thread mutex bugs that had been reported by Ryan Cai.
+
+### Improvements
+ * traceanon: Framed-IP-Netmask, Acct-Session-Id and Acct-Authentic RADIUS AVPs are no longer encrypted by default.
+ * traceanon: NAS-Port-ID and Chargeable-User-Identity AVPs are encrypted using printable characters only.
+
 ## libtrace 4.0.17 (2021-07-20)
 ### New features
  * Added support for PF_RING zero-copy -- this is now the official libtrace `pfring:` format, and the original non-zero-copy version is now available via `pfringold:`.
