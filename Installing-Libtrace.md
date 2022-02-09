@@ -11,7 +11,7 @@ Run the following command to install libtrace via https://cloudsmith.io:
     curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.deb.sh' | sudo -E bash
     sudo apt-get install libtrace4 libtrace4-dev libtrace4-tools
 
-### Centos / RHEL
+### Centos / RHEL / Rocky Linux / Alma Linux
 
 Run the following commands to install libtrace via https://cloudsmith.io:
 
