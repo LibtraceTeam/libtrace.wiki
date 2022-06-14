@@ -1,3 +1,9 @@
+## libtrace 4.0.19 (2022-06-14)
+### Bug fixes
+ * Fixed compilation issues when building against DPDK 21.11
+ * Incorporate various build system patches from Gentoo
+ * Fix ./configure syntax error on Mac OS
+
 ## libtrace 4.0.18 (2022-02-08)
 ### Bug fixes
  * Fixed issue that was preventing packets received via `etsilive:` from being converted to the pcap format.
