@@ -1,4 +1,4 @@
-## libtrace 4.0.20 (2022-11-08)
+## libtrace 4.0.20 (2022-11-09)
 ### Bug fixes
  * Fixed compilation issues for XDP module when using more recent versions of libbpf and libxdp
  * Replace outdated macros in configure script
