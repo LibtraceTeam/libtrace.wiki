@@ -21,7 +21,9 @@
 | nDAG protocol | ndag:\<interface\>,\<multicast group\>,\<port\> | Yes | No | |
 | nDAG protocol via DPDK | dpdkndag:\<PCI address\> | Yes | No | Only available on Linux -- experimental (requires additional setup) |
 | TZSP | tzsplive:\<host\>:\<port\> | Yes | Yes | Added in libtrace 4.0.7 |
-| XDP | xdp:\<interface\> | Yes | Yes | Added in libtrace 4.0.14
+| XDP | xdp:\<interface\> | Yes | Yes | Added in libtrace 4.0.14 |
+| ETSI LI live handover | `etsilive:<ip address>:<port>` | Yes | No | Added in libtrace 4.0.4 |
+| ETSI LI trace file | `etsifile:<filename>` | Yes | Yes | Added in libtrace 4.0.21 |
 
 Libtrace input and output sources are specified using URIs which describe both the format and location of the trace, interface or device in question.
 To do so, simply append the location of the trace file, interface or device to the URI for the appropriate format as specified in the table above.
@@ -99,3 +101,12 @@ For more information please read over [[the DPDK Notes|DPDK-Notes]], which descr
  * Simultaneous reading and writing from the same interface with XDP is not supported.
 
 For more information please read over the [[XDP Notes|XDP-Notes]], which describes the libtrace XDP support in more detail.
+
+### ETSI LI file (etsifile:)
+ * When writing, this format only supports conversion from `etsilive:` inputs, i.e. it cannot convert a pcap to valid ETSI encoded records.
+ * The format portion of the URI must ALWAYS be provided, i.e. `etsifile:<filename>`, not just `<filename>`
+
+### ETSI LI live (etsilive:)
+ * Intended for receiving LI handovers produced by OpenLI (https://openli.nz), but in theory should work with any other ETSI-compliant LI system.
+ * Libtrace will listen on the provided IP address and port for a TCP connection from the LI mediation function.
+ * Will respond to keep-alive messages from the mediator.
