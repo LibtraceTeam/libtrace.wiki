@@ -5,8 +5,8 @@
 
 #### Latest stable libtrace release
 
-> Libtrace release: 4.0.16  
-> Supported DPDK versions: 16.11, 17.11, 18.11, 19.11, 20.11 [DPDK stable/LTS releases]  
+> Libtrace release: 4.0.21  
+> Supported DPDK versions: 16.11, 17.11, 18.11, 19.11, 20.11, 21.11, 22.11 [DPDK stable/LTS releases]  
 > Unsupported but might work: Non-LTS releases (i.e. non XX.11 releases), 2.x series
 
 
