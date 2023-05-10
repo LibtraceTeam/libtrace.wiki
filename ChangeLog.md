@@ -4,9 +4,9 @@
 
 ### Bug fixes
  * Fixed issue where idle per packets threads would use 100% CPU constantly.
- * Fix numerous build issues on Mac OS X caused by changes in the BPF headers.
- * Fix bug where packets returned by trace_event() for certain live formats would not work with subsequent API calls.
- * Fix problems with compiling XDP support on more recent buildchains. 
+ * Fixed numerous build issues on Mac OS X caused by changes in the BPF headers.
+ * Fixed bug where packets returned by trace_event() for certain live formats would not work with subsequent API calls.
+ * Fixed problems with compiling XDP support on more recent buildchains. 
 
 ## libtrace 4.0.20 (2022-11-09)
 ### Bug fixes
