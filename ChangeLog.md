@@ -1,3 +1,13 @@
+## libtrace 4.0.21 (2023-05-11)
+### New features
+ * Added new supported file format: `etsifile` -- to read and write binary files containing ASN.1 encoded ETSI LI intercept records.
+
+### Bug fixes
+ * Fixed issue where idle per packets threads would use 100% CPU constantly.
+ * Fix numerous build issues on Mac OS X caused by changes in the BPF headers.
+ * Fix bug where packets returned by trace_event() for certain live formats would not work with subsequent API calls.
+ * Fix problems with compiling XDP support on more recent buildchains. 
+
 ## libtrace 4.0.20 (2022-11-09)
 ### Bug fixes
  * Fixed compilation issues for XDP module when using more recent versions of libbpf and libxdp
