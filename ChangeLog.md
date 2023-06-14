@@ -1,3 +1,9 @@
+## libtrace 4.0.22 (2023-06-14)
+### Bug fixes
+ * Fix segmentation fault when closing an `ndag` input that had set a hasher function and was configured to use multiple processing threads.
+ * Disable setting a hasher function on `ndag` inputs, as this is not generally a good idea anyway (`ndag` inputs are already hashed by the ndag sender).
+ * Fix problem where trace_write_packet() would throw an error on `ring` outputs because a write could not be completed without blocking and there was no mechanism for trying the write again later.
+
 ## libtrace 4.0.21 (2023-05-11)
 ### New features
  * Added new supported file format: `etsifile` -- to read and write binary files containing ASN.1 encoded ETSI LI intercept records.
