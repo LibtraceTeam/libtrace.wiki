@@ -2,6 +2,8 @@
 
 Many capture interfaces only allow one process to read packets from them at a time. If you have multiple processes that want to simultaneously receive the same capture stream, you can use `tracemcast` to multiplex the captured packets to all of those processes at once.
 
+If you need guaranteed delivery of the capture stream and only intend for a single process to receive that stream, you may want to consider [[traceucast]] instead.
+
 #### Usage
     tracemcast
         -g <multicast address>
