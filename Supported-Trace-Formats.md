@@ -20,6 +20,7 @@
 | RT network protocol | rt:\<host\>:\<port\> | Yes | No | |
 | nDAG protocol | ndag:\<interface\>,\<multicast group\>,\<port\> | Yes | No | |
 | nDAG protocol via DPDK | dpdkndag:\<PCI address\> | Yes | No | Only available on Linux -- experimental (requires additional setup) |
+| nDAG protocol via TCP | ndagtcp:\<interface\>,\<listen address\>,\<port\> | Yes | No | Added in libtrace 4.0.23 |
 | TZSP | tzsplive:\<host\>:\<port\> | Yes | Yes | Added in libtrace 4.0.7 |
 | XDP | xdp:\<interface\> | Yes | Yes | Added in libtrace 4.0.14 |
 | ETSI LI live handover | `etsilive:<ip address>:<port>` | Yes | No | Added in libtrace 4.0.4 |
@@ -84,12 +85,17 @@ For more information please read over [[the DPDK Notes|DPDK-Notes]], which descr
 
 #### Network DAG (nDAG)
  * libtrace does not support nDAG output.
- * This format is designed to receive ERF records over a network from a host running an nDAG multicaster (software currently in development and not yet available publicly).
+ * This format is designed to receive ERF records over a network from a host running an nDAG multicaster (such as the [[tracemcast]] tool).
  * nDAG works best when used with the parallel API.
 
 #### Network DAG over DPDK (dpdkndag:)
  * Capture only, no output support.
  * This format allows users to use a DPDK-capable interface to intercept and decode ERF records being exported by an nDAG multicaster.
+
+#### Network DAG over TCP (ndagtcp:)
+ * Capture only, no output support.
+ * This format is designed to receive ERF records over a network from a host running the [[traceucast]] tool.
+
 
 #### TZSP streams (tzsplive:)
  * When reading, the host and port refer to the interface and port that you want to listen on for TZSP-encapsulated packets.
