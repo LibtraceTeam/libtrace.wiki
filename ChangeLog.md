@@ -1,3 +1,14 @@
+## libtrace 4.0.23 (2023-11-10)
+### New features:
+ * Added new tool: [[traceucast]], a TCP unicast variant of tracemcast.
+ * Added new input format: `ndagtcp:`, for receiving packets sent by traceucast.
+
+### Bug fixes
+ * libpacketdump: fix premature free when decoding IPMM IRIs received via an etsilive input.
+ * tracemcast: fix bug where the sequence number was not being incremented for each sent datagram.
+ * object cache data structure: fix potential segfault after resizing the cache.
+ * pcapfile: fix issue where packets owned by "dead" pcapfile trace would have an invalid pcap version.
+
 ## libtrace 4.0.22 (2023-06-14)
 ### Bug fixes
  * Fix segmentation fault when closing an `ndag` input that had set a hasher function and was configured to use multiple processing threads.
