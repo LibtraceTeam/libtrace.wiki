@@ -1,4 +1,4 @@
-## libtrace 4.0.23 (2023-11-10)
+## libtrace 4.0.23 (2023-11-13)
 ### New features:
  * Added new tool: [[traceucast]], a TCP unicast variant of tracemcast.
  * Added new input format: `ndagtcp:`, for receiving packets sent by traceucast.
