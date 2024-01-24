@@ -1,3 +1,15 @@
+## libtrace 4.0.24 (2024-01-24)
+### Bug fixes
+ * `ndagtcp`: fix miscalculation of ERF header length that would prevent packets from being able to be decoded correctly.
+ * `traceucast`: do not exit if the client disconnects, instead try to reconnect and resume unicasting.
+ * `traceucast`: fix memory errors when attempting to send a captured packet that is larger than 10K bytes.
+ * `ndagtcp`: fix issue that would cause input to silently stop reading if it received a packet larger than 10K bytes.
+ * `ndagtcp`: fix lock-up that occurred when trying to halt a program that was reading from an ndagtcp input.
+ * `ndagtcp`: fix erroneous "Malformed beacon" message when an ndagtcp input reconnects to traceucast.
+ * `traceucast`: fix getaddrinfo memory leak.
+ * `traceucast`: fix endless reconnection loop bug.
+ * `traceucast`: fix race condition that would prevent Ctrl-C from halting traceucast properly.
+
 ## libtrace 4.0.23 (2023-11-13)
 ### New features:
  * Added new tool: [[traceucast]], a TCP unicast variant of tracemcast.
