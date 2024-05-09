@@ -1,3 +1,7 @@
+## libtrace 4.0.25 (2024-05-09)
+### Bug fixes
+ * `ndag`: fix bug that prevented the most recently received packets from being readable if the multicast source does not send any further packets.
+
 ## libtrace 4.0.24 (2024-01-24)
 ### Bug fixes
  * `ndagtcp`: fix miscalculation of ERF header length that would prevent packets from being able to be decoded correctly.
