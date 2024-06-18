@@ -37,6 +37,7 @@ Required Software:
  * automake-1.9 
  * libpcap-0.8 
  * flex and bison
+ * pkg-config
  * [libwandio](http://research.wand.net.nz/software/libwandio.php)
 
 
@@ -45,6 +46,7 @@ Optional Software:
  * llvm-dev, llvm-gcc-4.2 and libboost-dev (required for using the BPF-JIT code)
  * libncurses (for the tracetop tool)
  * libssl-dev (for the traceanon tool)
+ * libyaml (required for traceanon)
  * [libwandder](https://github.com/wanduow/libwandder) (required for ETSI LI decoding)
  * dpdk-dev and libnuma-dev (required to have DPDK support)
  * [libbpf](https://github.com/libbpf/libbpf) and libelf-dev (required for XDP support)
