@@ -37,7 +37,6 @@ Required Software:
  * automake-1.9 
  * libpcap-0.8 
  * flex and bison
- * [libtrace](http://research.wand.net.nz/software/libtrace.php)
  * [libwandio](http://research.wand.net.nz/software/libwandio.php)
 
 
