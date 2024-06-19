@@ -1,3 +1,8 @@
+## libtrace 4.0.26 (2024-06-20)
+### Bug fixes
+ * `pcapfile`: preserve nanosecond timestamp resolution from original input file when writing pcap files.
+ * `ndag`: fix very minor memory leak.
+
 ## libtrace 4.0.25 (2024-05-09)
 ### Bug fixes
  * `ndag`: fix bug that prevented the most recently received packets from being readable if the multicast source does not send any further packets.
