@@ -7,7 +7,7 @@ The downsides are:
  * the maximum traffic throughput that traceucast can cope with is likely to be less than what tracemcast can handle.
 
 #### Usage
-    tracemcast
+    traceucast
         -c <client address>
         -p <beacon port>
         -m <monitor id>
@@ -33,7 +33,7 @@ The downsides are:
 #### Example
 Transferring packets captured on eth0 out to a client listening on 10.0.0.1:9999 for a beacon connection. We want to set our monitor id to '7'.
 
-    tracemcast -s 10.0.0.1 -t 2 -c 10.0.0.1 -p 9999 -m 7 ring:eth0
+    traceucast -s 10.0.0.1 -t 2 -c 10.0.0.1 -p 9999 -m 7 ring:eth0
 
 A client that is listening on 10.0.0.1 using interface eth3 could then receive those packets by doing (using `tracertstats` as an example client here):
 
