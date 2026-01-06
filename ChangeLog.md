@@ -1,3 +1,20 @@
+## libtrace 4.0.29 (2026-01-07)
+### New features
+  * Added new API method: `trace_construct_packet_zc()`, which provides a faster zero-copy method for converting a buffer of packet payload    into a libtrace packet, which can replace `trace_construct_packet()` in very specific situations.
+
+### Improvements
+  * Significant performance improvements for `ring:` inputs due to moving from tpacket version 2 to version 3.
+  * Further performance improvements when calling `trace_get_layer3()` on `ring:` inputs.
+  * Improved `tracereplay` performance.
+
+### Bug fixes
+  * Removed annoying warning messages emitted by DPDK libraries that appeared when using DPDK inputs.
+  * Fixed outdated XDP eBPF code example.
+
+## libtrace 4.0.28 (2025-02-17)
+### New features
+  * libpacketdump: added decoding support for ETSI CC payload that does not include an IP header (e.g. starting from the TCP, UDP, or RTP headers)
+
 ## libtrace 4.0.27 (2025-02-05)
 ### Bug fixes
   * `ndagtcp`: fix uninitialised address size when accepting connections
