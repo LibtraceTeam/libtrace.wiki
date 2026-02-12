@@ -1,3 +1,12 @@
+## libtrace 4.0.30 (2026-02-12)
+### Bug fixes
+  * Fix issue where packets captured using `ring:` were being batched too aggressively at lower packet rates, rather than delivering them as they arrived.
+  * Fixed build error caused by a missing function pointer in the `bpf:` format definition -- thanks to Daeho Ro for fixing this error.
+  * Fixed bug in traceucast where some buffered bytes would be transmitted twice, causing parsing issues for the client.
+  * Fixed bug in traceucast where a partial packet could be sent to reconnecting clients.
+  * Improved robustness of `ndag` and `ndagtcp` inputs in situations where bogus data is received on the socket.
+  * Fixed memory synchronization issues in some of the internal data structure implementations when running on ARM64 devices.
+
 ## libtrace 4.0.29 (2026-01-07)
 ### New features
   * Added new API method: `trace_construct_packet_zc()`, which provides a faster zero-copy method for converting a buffer of packet payload    into a libtrace packet, which can replace `trace_construct_packet()` in very specific situations.
