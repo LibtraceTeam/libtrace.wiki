@@ -1,3 +1,16 @@
+## libtrace 4.0.31 (2026-04-28)
+### Bug fixes
+  * Fixed crashes that can occur when a sender using multiple streams connects to a libtrace program using `ndag` or `ndagtcp`.
+  * Fix some memory errors that were discovered in the ndag / ndagtcp code while fixing the above crashes.
+  * Fixed data corruption bugs in `etsilive:` format when packets are being delivered from multiple sources.
+  * Fixed memory leak in libpacketdump when decoding TRI records received via `etsilive:`.
+  * Fixed a number of bugs in the code path that converts from `etsifile:` to `pcapfile:`.
+  * Fixed crash when trying to convert a headerless format (e.g. `etsifile:`) to `pcapng:`.
+  * `ring:` and `int:` formats now correctly recognise gretap interfaces and are now able to parse packets correctly when capturing from them.
+
+### Improvements
+  * DPDK inputs now report useful stats (e.g. dropped packet counts) on a per-thread basis, depending on the NIC vendor.
+
 ## libtrace 4.0.30 (2026-02-12)
 ### Bug fixes
   * Fix issue where packets captured using `ring:` were being batched too aggressively at lower packet rates, rather than delivering them as they arrived.
