@@ -1,3 +1,8 @@
+## libtrace 4.0.32 (2026-06-03)
+### Bug fixes
+  * Fixed bug where `trace_get_layer3()` would always return NULL for packets captured using gretap interfaces.
+  * Fixed bug where `etsilive:` inputs would stop consuming incoming packets if a message arrives that did not have a timestamp field in its header structure.
+
 ## libtrace 4.0.31 (2026-04-28)
 ### Bug fixes
   * Fixed crashes that can occur when a sender using multiple streams connects to a libtrace program using `ndag` or `ndagtcp`.
