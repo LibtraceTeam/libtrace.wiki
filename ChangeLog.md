@@ -1,3 +1,7 @@
+## libtrace 4.0.33 (2026-06-10)
+### Bug fixes
+  * Fixed bug introduced in 4.0.32 that was causing `trace_get_layer3()` to return NULL for packets smaller than 96 bytes when capturing using a `ring:` interface.
+
 ## libtrace 4.0.32 (2026-06-03)
 ### Bug fixes
   * Fixed bug where `trace_get_layer3()` would always return NULL for packets captured using gretap interfaces.
