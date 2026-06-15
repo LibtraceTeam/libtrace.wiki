@@ -13,6 +13,7 @@ The downsides are:
         -m <monitor id>
         [ -t <threads> ]
         [ -f <filterstring> ]
+        <libtrace input URI>
 
 #### Options
  `-c <address>`
