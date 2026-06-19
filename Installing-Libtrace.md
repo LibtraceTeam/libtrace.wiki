@@ -1,14 +1,18 @@
 ## Installing via binary package
 
-Our binary packages for libtrace are hosted at https://cloudsmith.io/~wand/repos/libtrace/packages/
+Our binary packages for libtrace are hosted at https://libtrace.packages.nz (previously they are on Cloudsmith, please update your sources lists to change over to the new repository).
 
 ### Debian / Ubuntu
-Run the following command to install libtrace via https://cloudsmith.io:
+Run the following command to install libtrace via https://libtrace.packages.nz
 
-    sudo apt-get install curl apt-transport-https gnupg
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.deb.sh' | sudo -E bash
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.deb.sh' | sudo -E bash
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.deb.sh' | sudo -E bash
+    sudo apt-get install apt-transport-https curl
+
+    sudo rm -f /etc/apt/sources.list.d/wand-*.list         # only required if you're switching over from Cloudsmith, new users can skip this step
+
+    DISTRO_CODENAME=$(lsb_release -sc)
+    curl -fsSL https://packages.nz/repository-public-key.asc | sudo gpg --dearmor -o /etc/apt/keyrings/packages-nz.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/packages-nz.gpg] https://libtrace.packages.nz/debian ${DISTRO_CODENAME} main" | sudo tee /etc/apt/sources.list.d/libtrace-packages-nz.list
+    sudo apt update
     sudo apt-get install libtrace4 libtrace4-dev libtrace4-tools
 
 ### Centos / RHEL / Rocky Linux / Alma Linux
