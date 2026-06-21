@@ -17,22 +17,30 @@ Run the following command to install libtrace via https://libtrace.packages.nz
 
 ### Centos / RHEL / Rocky Linux / Alma Linux
 
-Run the following commands to install libtrace via https://cloudsmith.io:
+Run the following commands to install libtrace via https://libtrace.packages.nz
 
-    sudo yum -y install curl
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.rpm.sh' | sudo -E bash
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.rpm.sh' | sudo -E bash
-    sudo yum install libtrace4 libtrace4-devel libtrace4-tools
+    # First remove any references to the old cloudsmith repositories
+    sudo rm /etc/yum.repos.d/wand-*.repo
 
-### Fedora
+    DISTRO_SUFFIX=$(rpm --eval '%{dist}' | tr -d '.')
+    DISTRO_VERSION=$(echo "$DISTRO_SUFFIX" | tr -d -c '0-9')
 
-Run the following commands to install libtrace via https://cloudsmith.io:
+    sudo -E dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-${DISTRO_VERSION}.noarch.rpm
+    sudo /usr/bin/crb enable
 
-    sudo dnf -y install curl
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandio/cfg/setup/bash.rpm.sh' | sudo -E bash
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libwandder/cfg/setup/bash.rpm.sh' | sudo -E bash
-    curl -1sLf 'https://dl.cloudsmith.io/public/wand/libtrace/cfg/setup/bash.rpm.sh' | sudo -E bash
+    cat << EOF > /tmp/packages-nz-libtrace.repo
+    [libtrace]
+    name=Libtrace Repository from packages.nz
+    baseurl=https://libtrace.packages.nz/redhat/${DISTRO_SUFFIX}/x86_64/
+    enabled=1
+    gpgcheck=1
+    repo_gpgcheck=1
+    gpgkey=https://packages.nz/repository-public-key.asc
+    EOF
+
+    sudo cp /tmp/packages-nz-libtrace.repo /etc/yum.repos.d/
+
+    sudo dnf update
     sudo dnf install libtrace4 libtrace4-devel libtrace4-tools
 
 ## Building from source
