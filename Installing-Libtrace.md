@@ -40,7 +40,6 @@ Run the following commands to install libtrace via https://libtrace.packages.nz
 
     sudo cp /tmp/packages-nz-libtrace.repo /etc/yum.repos.d/
 
-    sudo dnf update
     sudo dnf install libtrace4 libtrace4-devel libtrace4-tools
 
 ## Building from source
