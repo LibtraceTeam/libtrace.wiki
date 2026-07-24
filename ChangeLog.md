@@ -1,3 +1,14 @@
+## libtrace 4.0.34 (2026-07-24)
+
+### New Features
+  * Added `trace_get_sctp()`, `trace_get_next_sctp_chunk()` and `trace_get_next_sctp_data_chunk()` API methods to support easier parsing of SCTP packets.
+
+### Bug fixes
+  * Fixed bug where `trace_get_layer3()` would return an incorrect pointer if a packet captured using `ring:` had been modified using `trace_strip_packet()`.
+
+### Improvements
+  * Added ability to set the MTU for a `dpdk:` input by adding a parameter to the URI (e.g. `dpdk:0000:84:00.0?mtu=9000`).
+
 ## libtrace 4.0.33 (2026-06-10)
 ### Bug fixes
   * Fixed bug introduced in 4.0.32 that was causing `trace_get_layer3()` to return NULL for packets smaller than 96 bytes when capturing using a `ring:` interface.
