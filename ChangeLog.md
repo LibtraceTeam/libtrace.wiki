@@ -7,7 +7,7 @@
   * Fixed bug where `trace_get_layer3()` would return an incorrect pointer if a packet captured using `ring:` had been modified using `trace_strip_packet()`.
 
 ### Improvements
-  * Added ability to set the MTU for a `dpdk:` input by adding a parameter to the URI (e.g. `dpdk:0000:84:00.0?mtu=9000`).
+  * Added ability to set the MTU for a `dpdk:` input by adding a parameter to the URI (e.g. `dpdk:0000:84:00.0?mtu=9000`). Thanks to Paweł Jabłoński for contributing this enhancement.
 
 ## libtrace 4.0.33 (2026-06-10)
 ### Bug fixes
