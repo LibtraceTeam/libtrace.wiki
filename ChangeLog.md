@@ -1,3 +1,15 @@
+## libtrace 4.0.35 (soon)
+
+### Bug fixes
+ * Fix incorrect size calculations when using `trace_get_next_sctp_chunk()`.
+ * Fix inverted XDP copy/zero-copy flags.
+ * Fix memory leak when a `ring:` input was used in combination with a software hasher.
+ * Fixed out-of-bounds errors and potential infinite loop in the libpacketdump SCTP parser.
+ * Fixed out-of-bounds errors in meta field parsers for both the pcapng and erf capture formats.
+
+### Improvements
+ * Emit warning when starting a parallel XDP input with the NIC firmware LLDP agent active (which would otherwise prevent half of the packet processing threads from seeing any traffic).
+
 ## libtrace 4.0.34 (2026-07-24)
 
 ### New Features
